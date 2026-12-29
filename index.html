@@ -408,11 +408,19 @@ function build(){
  const clouds=[];for(let i=0;i<9;i++){const c=grp(-26+i*6.500,5.500+rnd()*5,-15-rnd()*9,day);for(let j=0;j<4;j++){const b=mesh(ball(.8+rnd()*.7,14),mat(0xffffff,{roughness:1,emissive:0x8a7a66}),j*1.05-1.6,rnd()*.35,rnd()*.5,c);b.scale.y=.68;b.castShadow=false}clouds.push(c)}
  const me=hiker();day.add(me.root);
  /* a small camera: black body, silver top, held at his side in his right hand */
- function photoCam(){const g=grp(),blk=mat(0x24262b,{roughness:.6}),sil=mat(0xc9ccd0,{roughness:.35}),b=(w,h,d,m,x,y,z)=>mesh(new T.BoxGeometry(w,h,d),m,x,y,z,g),c=(a,h,m,x,y,z,t)=>{const o=mesh(new T.CylinderGeometry(a,a,h,24),m,x,y,z,g);if(t)o.rotation.x=Math.PI/2;return o};
-  b(.34,.17,.1,blk,0,0,0);b(.34,.05,.1,sil,0,.105,0);b(.1,.05,.09,sil,0,.148,0);c(.028,.03,sil,.11,.143,0);c(.022,.03,sil,-.12,.143,0);c(.085,.05,sil,0,-.005,.07,1);c(.075,.09,blk,0,-.005,.12,1);c(.055,.012,mat(0x3f6d8c,{roughness:.15}),0,-.005,.163,1);return g}
- const pc=photoCam();me.arms[0].e.add(pc);pc.position.set(.06,-.33,.05);pc.rotation.set(.1,0,-.12);
+ /* rounded edges shade as one soft curve: corners that nearly line up share a normal, and the flat front and back stay flat */
+ const smooth=g=>{const P=g.attributes.position,n=P.count,N=new Float32Array(n*3),F=[],at=new Map(),a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3();
+  for(let i=0;i<n;i+=3){a.fromBufferAttribute(P,i);b.fromBufferAttribute(P,i+1).sub(a);c.fromBufferAttribute(P,i+2).sub(a);const f=b.clone().cross(c),l=f.length();F.push({n:l?f.divideScalar(l):f,w:l});
+   for(let k=0;k<3;k++){const q=Math.round(P.getX(i+k)*2e4)+'_'+Math.round(P.getY(i+k)*2e4)+'_'+Math.round(P.getZ(i+k)*2e4);at.has(q)?at.get(q).push(i+k):at.set(q,[i+k])}}
+  at.forEach(v=>v.forEach(i=>{const f=F[i/3|0];a.set(0,0,0);let flat=null;for(const j of v){const h=F[j/3|0];if(!h.w||h.n.dot(f.n)<.72)continue;if(Math.abs(h.n.z)>.9999)flat=h.n;a.addScaledVector(h.n,h.w)}if(flat)a.copy(flat);else a.normalize();N[i*3]=a.x;N[i*3+1]=a.y;N[i*3+2]=a.z}));
+  g.setAttribute('normal',new T.BufferAttribute(N,3));return g};
  const rr=(w,h,q)=>{const o=new T.Shape(),x=-w/2,y=-h/2;o.moveTo(x+q,y);o.lineTo(x+w-q,y);o.quadraticCurveTo(x+w,y,x+w,y+q);o.lineTo(x+w,y+h-q);o.quadraticCurveTo(x+w,y+h,x+w-q,y+h);o.lineTo(x+q,y+h);o.quadraticCurveTo(x,y+h,x,y+h-q);o.lineTo(x,y+q);o.quadraticCurveTo(x,y,x+q,y);return o};
- const slab=(w,h,d,q,b)=>{const g=new T.ExtrudeGeometry(rr(w-2*b,h-2*b,Math.max(.01,q-b)),{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:5,curveSegments:10});g.translate(0,0,-Math.max(.001,d-2*b)/2);return g};
+ const slab=(w,h,d,q,b)=>{const g=new T.ExtrudeGeometry(rr(w-2*b,h-2*b,Math.max(.01,q-b)),{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:5,curveSegments:10});g.translate(0,0,-Math.max(.001,d-2*b)/2);return smooth(g)};
+ /* every part of the camera is a slightly different size, so no two surfaces ever sit in the same place and flicker */
+ function photoCam(){const g=grp(),blk=mat(0x24262b,{roughness:.6}),sil=mat(0xc9ccd0,{roughness:.35}),b=(w,h,d,q,m,x,y,z)=>mesh(slab(w,h,d,q,q*.55),m,x,y,z,g),c=(a,h,m,x,y,z,t)=>{const o=mesh(new T.CylinderGeometry(a,a,h,40),m,x,y,z,g);if(t)o.rotation.x=Math.PI/2;return o};
+  b(.336,.18,.096,.018,blk,0,0,0);b(.35,.056,.108,.014,sil,0,.106,0);b(.1,.06,.092,.014,sil,0,.15,0);c(.028,.034,sil,.115,.146,0);c(.022,.034,sil,-.12,.146,0);
+  c(.088,.05,sil,0,-.012,.066,1);c(.076,.09,blk,0,-.012,.118,1);const rim=mesh(new T.TorusGeometry(.066,.009,10,40),blk,0,-.012,.163,g);c(.06,.01,mat(0x3f6d8c,{roughness:.15}),0,-.012,.161,1);return g}
+ const pc=photoCam();me.arms[0].e.add(pc);pc.position.set(.06,-.33,.05);pc.rotation.set(.1,0,-.12);
  const box=(w,h,d,m,x,y,z,p)=>mesh(new T.BoxGeometry(w,h,d),m,x,y,z,p),rod=(a,b,h,m,x,y,z,p,n=20)=>mesh(new T.CylinderGeometry(a,b,h,n),m,x,y,z,p);
  /* night */
  const night=new T.Scene();night.fog=new T.Fog(0x33446a,18,54);
@@ -461,10 +469,11 @@ function build(){
 
  /* ---------- sunset: the backpack at a viewpoint. Everything in it flies out as you scroll ---------- */
  const bagS=new T.Scene();bagS.fog=new T.Fog(0xfcd9b8,22,120);
- const hemiB=new T.HemisphereLight(0xfff0e0,0xb98a78,.95),sunB=new T.DirectionalLight(0xffd9ac,1.150);sunB.position.set(-6,8,5.500);sunB.castShadow=true;sunB.shadow.mapSize.set(1024,1024);Object.assign(sunB.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:1,far:30});sunB.shadow.bias=-.0008;sunB.shadow.normalBias=.03;bagS.add(hemiB,sunB);
+ const hemiB=new T.HemisphereLight(0xfff0e0,0xb98a78,.95),sunB=new T.DirectionalLight(0xffd9ac,1.150);sunB.position.set(-6,8,5.500);sunB.castShadow=true;sunB.shadow.mapSize.set(2048,2048);Object.assign(sunB.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:34});sunB.shadow.bias=-.0006;sunB.shadow.normalBias=.03;sunB.shadow.radius=2.2;bagS.add(hemiB,sunB);
  /* the viewpoint: a timber deck, a railing, then a long drop to a lake and mountains */
  for(let i=0;i<34;i++)box(.56,.14,11,[0xc4a183,0xb99677,0xcdac8e][i%3],-10+i*.6,-.07,3.300,bagS);
  box(20.500,.3,.16,0xa87848,0,-.15,-2.220,bagS);
+ {const u=mesh(new T.PlaneGeometry(20.500,11),new T.MeshBasicMaterial({color:0xb98d6b}),0,-.13,3.300,bagS);u.rotation.x=-Math.PI/2;u.castShadow=u.receiveShadow=false} /* closes the gaps between the boards */
  for(let i=0;i<9;i++){rod(.085,.095,1.700,0xa87848,-9.600+i*2.400,.75,-2.020,bagS,12);mesh(ball(.1,12),0xa87848,-9.600+i*2.400,1.600,-2.020,bagS)}
  for(const[y,a]of[[1.480,.065],[.42,.05]]){const b=rod(a,a,20,0xb98654,0,y,-2.020,bagS,12);b.rotation.z=Math.PI/2}
  const far=(x,z,w,h,c)=>{const m=mesh(new T.ConeGeometry(w,h+6,9),c,x,-15+(h+6)/2,z,bagS);m.rotation.y=rnd()*6;m.castShadow=m.receiveShadow=false};
@@ -478,7 +487,7 @@ function build(){
  /* the backpack, a bigger version of the one he wears */
  const bp=grp(0,0,-.35,bagS),teal=0x4f7f86,deep=0x355e6b,tan=0xd9a45b,web=0x2c4b55;
  mesh(slab(1.240,1.420,.78,.36,.2),teal,0,1.050,0,bp);
- const mouth=mesh(new T.TorusGeometry(.37,.085,14,44),deep,0,1.730,0,bp);mouth.rotation.x=Math.PI/2;mouth.scale.set(1.250,.72,1);const dark=rod(.37,.37,.03,0x16262c,0,1.745,0,bp,36);dark.scale.set(1.250,1,.72);
+ const mouth=mesh(new T.TorusGeometry(.37,.085,20,64),deep,0,1.755,0,bp);mouth.rotation.x=Math.PI/2;mouth.scale.set(1.250,.72,1);const dark=rod(.37,.37,.03,0x16262c,0,1.785,0,bp,48);dark.castShadow=dark.receiveShadow=false;dark.scale.set(1.250,1,.72);
  mesh(slab(.9,.64,.26,.2,.1),deep,0,.76,.43,bp);mesh(slab(.9,.2,.3,.1,.08),teal,0,1.020,.43,bp);box(.72,.018,.02,0xe9d9b8,0,.93,.585,bp);
  for(const q of[1,-1]){mesh(slab(.24,.62,.46,.12,.09),deep,q*.68,.72,0,bp);box(.085,1.050,.03,web,q*.34,1.060,.405,bp);mesh(slab(.15,.1,.05,.03,.015),tan,q*.34,1.330,.43,bp);
   tube([[q*.3,1.600,-.38],[q*.42,1.350,-.62],[q*.44,.85,-.62],[q*.42,.5,-.4]],.05,strapSide,bp);
@@ -534,7 +543,7 @@ function build(){
 
  /* r128 reads hex colours as linear, so convert each one once */
  const seen=new Set();[day,bagS,night].forEach(s=>{s.fog.color.convertSRGBToLinear();s.traverse(o=>[].concat(o.material||[]).forEach(m=>{if(!seen.has(m)){seen.add(m);m.color.convertSRGBToLinear()}}))});
- const cam=new T.PerspectiveCamera(35,1,.1,120),tgt=new T.Vector3();let W=0,H=0,narrow=false;
+ const cam=new T.PerspectiveCamera(35,1,.5,120),tgt=new T.Vector3();let W=0,H=0,narrow=false;
  let snap=false;function size(){if(W===innerWidth&&H===innerHeight)return;snap=true;W=innerWidth;H=innerHeight;narrow=W/H<.95;ren.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
  size();
  const look=k=>{cam.lookAt(tgt);if(still||!mouse.on)return void(mouse.px*=.95,mouse.py*=.95);cam.translateX(mouse.px*k);cam.translateY(mouse.py*k*.55);cam.lookAt(tgt)};
