@@ -1,0 +1,687 @@
+/* Your projects. Edit the text here, or add another { ... } block and the page builds itself.
+   theme: page, panel, lines, text, soft text, accent, text on accent
+   layout: "full" = one image per row, "two" = side by side, "split" = image beside text */
+const PROJECTS = [
+  {
+    "slug": "shop-the-squad",
+    "title": "Shop the Squad",
+    "line": "Turning Athlete Social Posts Into a Shoppable Page",
+    "thumb": "img/projects/thumb-shop-the-squad.webp",
+    "theme": [
+      "#1b1238",
+      "#2b1f55",
+      "#40327a",
+      "#ffffff",
+      "#c9c0ea",
+      "#ff7ab8",
+      "#2a0a1c"
+    ],
+    "tags": [
+      "UI Design",
+      "E-Commerce",
+      "Under Armour",
+      "Case Study"
+    ],
+    "text": [
+      "During my internship this past summer at Under Armour, a group of other interns and I were given a case study: figure out how Under Armour could better capture the young athlete. Our answer was Her Game. Her Armour. — a campaign that turns female collegiate team sport athletes from wearers into creators, with posts on social media, a shoppable page on UA.com, and an in-store spotlight, repeated every season.",
+      "I was in charge of the piece that made it shoppable: a new UA.com page called Shop the Squad. Before, a shopper who saw an outfit in an athlete's post had to leave the app, search UA.com, and guess at the product — a six-step path most people abandon. I designed a high-fidelity landing page and product modal where each post is paired with the products in it, so shoppers can save posts, filter by sport, and add to bag in one place.",
+      "This project reflects how I approach interface design: find the points of friction, then build something that removes them and reaches more people."
+    ],
+    "facts": [
+      [
+        "Role",
+        "UI Designer"
+      ],
+      [
+        "Deliverable",
+        "Landing Page + Product Modal"
+      ],
+      [
+        "Year",
+        "Summer 2026"
+      ],
+      [
+        "Result",
+        "Case Study Winner"
+      ]
+    ],
+    "parts": [
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/sts-slide-problem.webp",
+            "w": 1600,
+            "h": 832,
+            "alt": "Slide: the six steps a shopper takes to buy an outfit seen in an athlete's post",
+            "cap": "Six steps to buy what you just saw"
+          }
+        ],
+        "title": "The problem"
+      },
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/sts-sketch.webp",
+            "w": 746,
+            "h": 419,
+            "alt": "Hand-drawn notebook sketch of the Shop the Squad page layout",
+            "cap": "Sketch"
+          },
+          {
+            "src": "img/projects/sts-landing.webp",
+            "w": 879,
+            "h": 461,
+            "alt": "High-fidelity Shop the Squad landing page with athlete posts and products",
+            "cap": "Landing page"
+          },
+          {
+            "src": "img/projects/sts-product-modal.webp",
+            "w": 585,
+            "h": 366,
+            "alt": "Product modal with photos, colour and size options, and Add to Bag",
+            "cap": "Product modal"
+          },
+          {
+            "src": "img/projects/sts-post.webp",
+            "w": 1280,
+            "h": 680,
+            "alt": "An athlete post with the products in it listed beside it",
+            "cap": "A post and its products"
+          }
+        ],
+        "title": "From sketch to screen"
+      },
+      {
+        "layout": "two",
+        "images": [
+          {
+            "src": "img/projects/sts-save-post.webp",
+            "w": 580,
+            "h": 283,
+            "alt": "Close-up of the save post button",
+            "cap": "Save a post"
+          },
+          {
+            "src": "img/projects/sts-saved-posts.webp",
+            "w": 579,
+            "h": 283,
+            "alt": "Close-up of the My Saved Posts link",
+            "cap": "View saved"
+          },
+          {
+            "src": "img/projects/sts-filter.webp",
+            "w": 583,
+            "h": 283,
+            "alt": "Close-up of the filter by sport menu",
+            "cap": "Filter by sport"
+          },
+          {
+            "src": "img/projects/sts-add-to-bag.webp",
+            "w": 579,
+            "h": 283,
+            "alt": "Close-up of size options and the Add to Bag button",
+            "cap": "Add to bag"
+          }
+        ],
+        "title": "Key interactions"
+      },
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/sts-campaign.webp",
+            "w": 1600,
+            "h": 900,
+            "alt": "Case study title slide: Her Game. Her Armour.",
+            "cap": "Her Game. Her Armour."
+          },
+          {
+            "src": "img/projects/sts-timeline.webp",
+            "w": 1600,
+            "h": 900,
+            "alt": "Campaign timeline: define, launch on social, curate and shop, select an athlete, activate in retail — a repeatable seasonal cycle",
+            "cap": "A repeatable seasonal cycle"
+          }
+        ],
+        "title": "The campaign"
+      },
+      {
+        "layout": "split",
+        "images": [
+          {
+            "src": "img/projects/sts-team.webp",
+            "w": 768,
+            "h": 1024,
+            "alt": "Adam with his five case study teammates in front of the Under Armour logo",
+            "cap": "Case Study Group 3 — Rookie Week winners"
+          }
+        ],
+        "title": "The team",
+        "note": "Audrey Devine, Elisabeth Eaddy, Mia Hilton, Olivia Levitt, Luca Sturm, and me. We pitched Her Game. Her Armour. during Rookie Week and won the case study."
+      }
+    ]
+  },
+  {
+    "slug": "legal-memory-agent",
+    "title": "Legal Memory Agent",
+    "line": "Engineering a Memory System Behind an AI Agent",
+    "thumb": "img/projects/thumb-legal-memory-agent.webp",
+    "theme": [
+      "#111a2b",
+      "#1f2d47",
+      "#31446a",
+      "#ffffff",
+      "#b9c6de",
+      "#5cc8ff",
+      "#06283a"
+    ],
+    "tags": [
+      "AI Agent",
+      "Architecture",
+      "Under Armour",
+      "Automation"
+    ],
+    "text": [
+      "This project was also from my internship at Under Armour this past summer. The Legal team answered questions about the company's corporate entities by opening two spreadsheets, finding the right row, and cross-referencing by hand — and questions about what a value used to be had no fast or reliable answer.",
+      "I built a Copilot agent that answers those questions in seconds, then engineered a change-tracking system behind it. Every time someone saves a spreadsheet, a Power Automate flow runs a script that compares the sheet to its last snapshot and writes only what changed to an append-only history log. The agent reads both the live files and that log, so it can answer current and historical questions while Legal keeps working in Excel exactly as before.",
+      "The most significant part of this project is that I designed a reusable pattern: any department that tracks changing data in a spreadsheet can adopt the same architecture."
+    ],
+    "facts": [
+      [
+        "Role",
+        "Developer & Architect"
+      ],
+      [
+        "Stack",
+        "Copilot Studio, Power Automate, Office Scripts"
+      ],
+      [
+        "Year",
+        "Summer 2026"
+      ],
+      [
+        "Impact",
+        "Reusable Pattern"
+      ]
+    ],
+    "parts": [
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/lma-slide-before.webp",
+            "w": 1600,
+            "h": 832,
+            "alt": "Slide: seven manual steps Legal took to answer every entity question",
+            "cap": "Seven manual steps, every single time"
+          }
+        ],
+        "title": "Before"
+      },
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/lma-slide-memory.webp",
+            "w": 1600,
+            "h": 832,
+            "alt": "Architecture: Excel save triggers Power Automate, which runs a script that appends to historical sheets; the Copilot agent reads live files and history",
+            "cap": "Two identical pipelines, one per spreadsheet"
+          }
+        ],
+        "title": "Giving the agent a memory"
+      },
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/lma-flow.webp",
+            "w": 950,
+            "h": 715,
+            "alt": "Power Automate flow: when a file is modified, run script, then add a row for each change",
+            "cap": "Power Automate flow — the on-save trigger"
+          },
+          {
+            "src": "img/projects/lma-script.webp",
+            "w": 674,
+            "h": 196,
+            "alt": "Office Script code that filters snapshot and current rows and builds a signature to detect changes",
+            "cap": "Office Script — the diff logic"
+          }
+        ],
+        "title": "How the history gets captured"
+      },
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/lma-history.webp",
+            "w": 1503,
+            "h": 451,
+            "alt": "Historical spreadsheet with timestamp, entity, field name, old value and new value columns",
+            "cap": "The output — an append-only history (synthetic data)"
+          }
+        ]
+      },
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/lma-answer.webp",
+            "w": 1536,
+            "h": 366,
+            "alt": "The agent answering a historical question with a timeline of changes and cited sources",
+            "cap": "The agent answering a historical question, with sources"
+          },
+          {
+            "src": "img/projects/lma-slide-answer.webp",
+            "w": 1600,
+            "h": 832,
+            "alt": "Slide: the agent in action and the teams that could reuse the same pattern",
+            "cap": "A pattern any team can reuse"
+          }
+        ],
+        "title": "An answer in seconds"
+      }
+    ]
+  },
+  {
+    "slug": "project-pixio",
+    "title": "Project Pixio",
+    "line": "3D NFT Collection & Brand",
+    "thumb": "img/projects/thumb-project-pixio.webp",
+    "theme": [
+      "#22255f",
+      "#32367f",
+      "#4a4fa6",
+      "#ffffff",
+      "#c6c9f0",
+      "#ffc21a",
+      "#2b2100"
+    ],
+    "tags": [
+      "3D Design",
+      "Web3",
+      "Branding",
+      "Community"
+    ],
+    "text": [
+      "Pixio was an NFT project I conceived, designed, and built on my own over more than a year. I modeled every character and trait in 3D, rendered the full collection with metadata and rarity tiers for each item, built the website and its wallet connection, and grew a community around the brand — including collecting whitelist members ahead of launch.",
+      "I never actually minted the collection. Everything was built and ready, but the mint itself never happened.",
+      "What I got out of it was a huge jump in my design skills. Most of that year was spent in Blender: modeling, texturing, and lighting dozens of heads, hoodies, and accessories, then rendering them into one consistent collection. From logo design to tokenomics, every decision was mine."
+    ],
+    "facts": [
+      [
+        "Role",
+        "Solo Creator"
+      ],
+      [
+        "Tools",
+        "Blender, Solidity, React, Ethers.js"
+      ],
+      [
+        "Timeline",
+        "1+ Year"
+      ],
+      [
+        "Status",
+        "Built, Never Minted"
+      ]
+    ],
+    "live": "https://adamwilson24.github.io/projectpixio.github.io/",
+    "parts": [
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/pixio-collection.webp",
+            "w": 1792,
+            "h": 1396,
+            "alt": "Grid of 56 rendered Pixio characters, each with a different head, hoodie, and background",
+            "cap": "Rendered characters — each with its own metadata and trait rarities"
+          }
+        ],
+        "title": "The collection"
+      },
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/pixio-blender.webp",
+            "w": 1800,
+            "h": 1107,
+            "alt": "Blender workspace showing a gift-box-headed character model, the trait collections list, and the material node editor",
+            "cap": "Modeling a character — trait collections on the right, materials below"
+          }
+        ],
+        "title": "In Blender"
+      },
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/pixio-web.webp",
+            "w": 1600,
+            "h": 818,
+            "alt": "Project Pixio minting website screenshot",
+            "cap": "Website with wallet connection"
+          },
+          {
+            "src": "img/projects/pixio-logo.webp",
+            "w": 900,
+            "h": 900,
+            "alt": "Project Pixio brand logo",
+            "cap": "Brand logo"
+          }
+        ],
+        "title": "The website & brand"
+      }
+    ]
+  },
+  {
+    "slug": "mathware",
+    "title": "Mathware",
+    "line": "Congressional App Challenge Winner · WI‑06",
+    "thumb": "img/projects/thumb-mathware.webp",
+    "theme": [
+      "#173a3c",
+      "#20494b",
+      "#3b6b6c",
+      "#ffffff",
+      "#c3dcd8",
+      "#f3c56e",
+      "#2b1d05"
+    ],
+    "tags": [
+      "App Challenge Winner",
+      "Education",
+      "JavaScript",
+      "Web App"
+    ],
+    "text": [
+      "Mathware was built for the Congressional App Challenge, a nationwide competition run by the U.S. House of Representatives where high school students design and code an original app. Each congressional district picks its own winner, and winners are invited to Washington, D.C. to show their apps at #HouseOfCode.",
+      "We won the challenge for Wisconsin's 6th District, which earned us a trip to D.C. to demo Mathware at House of Code — talking through the app with members of Congress, their staff, and other winners from around the country.",
+      "Mathware is a web app, built with HTML, CSS, and JavaScript, that makes math practice feel more like a game. Students start with simple questions and work their way up in difficulty, unlocking each new level only after they've mastered the one before it."
+    ],
+    "facts": [
+      [
+        "Role",
+        "Developer"
+      ],
+      [
+        "Stack",
+        "HTML, CSS, JavaScript"
+      ],
+      [
+        "Year",
+        "2022"
+      ],
+      [
+        "Result",
+        "Winner, WI-06"
+      ]
+    ],
+    "live": "https://adamwilson24.github.io/congressional-app-challenge-2022/index.html",
+    "video": "https://www.youtube.com/watch?v=zL6p8WKSIgY",
+    "parts": [
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/mathware-house-of-code.webp",
+            "w": 1600,
+            "h": 1067,
+            "alt": "Adam and his teammates presenting Mathware next to their poster at House of Code in Washington, D.C.",
+            "cap": "Demoing Mathware at the Congressional App Challenge winners' conference"
+          }
+        ],
+        "title": "House of Code — Washington, D.C."
+      },
+      {
+        "layout": "split",
+        "images": [
+          {
+            "src": "img/projects/congressional-app-challenge-logo.webp",
+            "w": 1340,
+            "h": 960,
+            "alt": "Congressional App Challenge logo",
+            "cap": "Congressional App Challenge"
+          }
+        ],
+        "title": "The Congressional App Challenge",
+        "note": "The U.S. House of Representatives' competition for getting high school students coding. Mathware was the winning app for Wisconsin's 6th District."
+      },
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/mathware-problem.webp",
+            "w": 1600,
+            "h": 517,
+            "alt": "Mathware example math problem interface",
+            "cap": "An example problem"
+          }
+        ],
+        "title": "Inside the app"
+      }
+    ]
+  },
+  {
+    "slug": "guidance-guru",
+    "title": "Guidance Guru",
+    "line": "Virtual School Counselor · Congressional App Challenge",
+    "thumb": "img/projects/thumb-guidance-guru.webp",
+    "theme": [
+      "#232a5e",
+      "#323b7d",
+      "#4b56a3",
+      "#ffffff",
+      "#c5cbef",
+      "#ff9f6e",
+      "#331404"
+    ],
+    "tags": [
+      "Education",
+      "UX Design",
+      "JavaScript",
+      "App Challenge"
+    ],
+    "text": [
+      "After Mathware won, our team came back the next year with a new entry for the Congressional App Challenge: Guidance Guru. We didn't win this time, but it was a bigger, more ambitious app to design and build.",
+      "Guidance Guru is a virtual school counselor. Instead of waiting for a meeting to figure out what to take next year, a student can just ask. The chat walks them through it — what subject they need, the last class they took, whether it was honors — and points them toward the right next course.",
+      "There's also a full Course Guide: every class shown as a card with its credits and which grades can take it, with filters to narrow it down, plus a light and dark mode toggle."
+    ],
+    "facts": [
+      [
+        "Role",
+        "Designer & Developer"
+      ],
+      [
+        "Team",
+        "Adam Wilson, Mason McManus, Carter Lator, Miles Trompeter"
+      ],
+      [
+        "Year",
+        "2023"
+      ],
+      [
+        "Result",
+        "Competition Entry"
+      ]
+    ],
+    "live": "https://nimblevalley.github.io/congressional-app-challenge-2023/index.html",
+    "video": "https://www.youtube.com/watch?v=x-U-YkumZ_Y",
+    "parts": [
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/guidance-guru-home.webp",
+            "w": 1468,
+            "h": 788,
+            "alt": "Guidance Guru home screen with Start and About buttons",
+            "cap": "Home screen"
+          },
+          {
+            "src": "img/projects/guidance-guru-chat.webp",
+            "w": 1002,
+            "h": 561,
+            "alt": "Chat where the virtual counselor asks about the student's last math class",
+            "cap": "Chat — ask what to take next"
+          },
+          {
+            "src": "img/projects/guidance-guru-courses.webp",
+            "w": 1452,
+            "h": 780,
+            "alt": "Course Guide grid of class cards showing credits and available grades, with filters",
+            "cap": "Course Guide — filter every class"
+          }
+        ],
+        "title": "The app"
+      },
+      {
+        "layout": "split",
+        "images": [
+          {
+            "src": "img/projects/congressional-app-challenge-logo.webp",
+            "w": 1340,
+            "h": 960,
+            "alt": "Congressional App Challenge logo",
+            "cap": "Congressional App Challenge"
+          }
+        ],
+        "title": "The Congressional App Challenge",
+        "note": "A competition run by the U.S. House of Representatives where high school students design and code an original app. Each congressional district picks its own winner, and winners are invited to present at House of Code in Washington, D.C. Our team won Wisconsin's 6th District the year before with Mathware; Guidance Guru was our follow-up entry."
+      }
+    ]
+  },
+  {
+    "slug": "business-owner",
+    "title": "Business Owner",
+    "line": "Sunnyside Scrubbers & Lawn Care",
+    "thumb": "img/projects/thumb-business-owner.webp",
+    "theme": [
+      "#f6fafd",
+      "#e4eff8",
+      "#cbdfee",
+      "#14283a",
+      "#51677a",
+      "#ffc93f",
+      "#2e2300"
+    ],
+    "tags": [
+      "Entrepreneurship",
+      "Sales",
+      "Branding",
+      "Design"
+    ],
+    "text": [
+      "In 2024 my partner and I started Sunnyside Scrubbers, a window cleaning business. I already had a lawn care business with a steady group of customers, and I wanted to build something new on top of it to grow that customer base.",
+      "We went door to door around Cedarburg with flyers I designed: before-and-after photos on the front and an instant quote on the back, with a discount for anyone who kept the flyer. I also made the logo, the branded polos, and the quote sheets we filled out at each house.",
+      "It taught me a lot about selling: walking up to a stranger's door, explaining what we do, and turning that into a quote and a booked job."
+    ],
+    "facts": [
+      [
+        "Role",
+        "Founder & Owner"
+      ],
+      [
+        "Businesses",
+        "Lawn Care (2019) · Sunnyside Scrubbers (2024)"
+      ],
+      [
+        "Location",
+        "Cedarburg, WI"
+      ],
+      [
+        "Growth",
+        "+25% Clients per Year"
+      ]
+    ],
+    "parts": [
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/biz-sunnyside-flyer.webp",
+            "w": 1000,
+            "h": 773,
+            "alt": "Sunnyside Scrubbers flyer: front with logo, services and before-and-after photos; back with an instant quote checklist",
+            "cap": "Front and back of the flyer we handed out door to door"
+          }
+        ],
+        "title": "Sunnyside Scrubbers — the flyer"
+      },
+      {
+        "layout": "two",
+        "images": [
+          {
+            "src": "img/projects/biz-sunnyside-window.webp",
+            "w": 886,
+            "h": 886,
+            "alt": "Adam on a ladder cleaning a second-floor window",
+            "cap": "Second-floor windows"
+          },
+          {
+            "src": "img/projects/biz-sunnyside-quote.webp",
+            "w": 697,
+            "h": 672,
+            "alt": "Adam in a Sunnyside Scrubbers polo giving a thumbs up with a completed service quote",
+            "cap": "Another quote booked"
+          }
+        ],
+        "title": "On the job"
+      },
+      {
+        "layout": "split",
+        "images": [
+          {
+            "src": "img/projects/biz-sunnyside-polo.webp",
+            "w": 900,
+            "h": 854,
+            "alt": "White polo with the embroidered Sunnyside Scrubbers sun logo",
+            "cap": "Sunnyside Scrubbers polo"
+          }
+        ],
+        "title": "The brand",
+        "note": "I designed the sun logo and put it on everything: the flyers, the quote sheets, and the polos we wore to each job."
+      },
+      {
+        "layout": "split",
+        "images": [
+          {
+            "src": "img/projects/biz-lawn-stripes.webp",
+            "w": 700,
+            "h": 875,
+            "alt": "A freshly mowed lawn with clean stripes and an edged mulch bed",
+            "cap": "A finished lawn"
+          }
+        ],
+        "title": "Where it started — lawn care, since 2019",
+        "note": "I started my lawn care business in 2019, and it grew into a steady base of customers: mowing, cleanups, mulch, and general yard work. That base is what Sunnyside Scrubbers was built on."
+      },
+      {
+        "layout": "two",
+        "images": [
+          {
+            "src": "img/projects/biz-lawn-flyer-2019.webp",
+            "w": 730,
+            "h": 1076,
+            "alt": "Adam's Lawn Service flyer from 2019 listing services and a phone number",
+            "cap": "2019 — my very first flyer, made at 14"
+          },
+          {
+            "src": "img/projects/biz-business-cards.webp",
+            "w": 1400,
+            "h": 1050,
+            "alt": "Blue and white Adam Wilson Yard Care business cards with a lawn mower logo",
+            "cap": "Later — the Yard Care business cards I designed"
+          }
+        ],
+        "title": "Then vs. now"
+      }
+    ]
+  }
+];
