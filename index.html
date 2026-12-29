@@ -206,6 +206,28 @@ header>div{justify-self:end;display:flex;gap:8px}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}.cards h2,.cards .intro{grid-column:1/-1}.cards h2{margin:0}.cards .intro{margin:-24px 0 0!important}.cards img{display:block;width:100%;height:auto;border-radius:16px}.cards h3{font-size:21px;font-weight:800;line-height:1.2;margin:16px 0 6px}.cards p{color:var(--mu);line-height:1.45;margin:0}
 @media(max-width:860px){.steps ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.demo,.cards{grid-template-columns:minmax(0,1fr)}.phone{width:min(300px,82%);margin:auto}.steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}.part .intro{font-size:17px}}
+/* Project Pixio: the moving wall and Build a Pixio */
+#leaf [data-pz]{width:46px;padding:0}[data-pz] svg+svg,.held [data-pz] svg{display:none}.held [data-pz] svg+svg{display:block}
+.wall{display:grid;gap:clamp(10px,1.4vw,18px);--t:clamp(170px,23vw,320px)}
+.wall>div:first-child{width:min(900px,100% - 40px);margin:0 auto 10px;display:flex;justify-content:space-between;align-items:center}.wall h2{font-size:clamp(24px,2.6vw,32px)}
+.lane{overflow-x:clip;touch-action:pan-y}.belt{display:flex;width:max-content}.wall.fixed .lane{overflow-x:auto;touch-action:auto}
+.tile{flex:none;width:var(--t);margin-right:clamp(10px,1.4vw,18px);padding:0;border:0;border-radius:clamp(16px,2vw,26px);overflow:hidden;background:none;cursor:zoom-in;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:1;pointer-events:none;user-select:none}
+.wall.fixed .tile:focus-visible{outline-offset:-4px}
+@media(hover:hover){.tile:hover{position:relative;z-index:2;transform:scale(1.07)}}
+.mix{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px clamp(24px,3.4vw,40px);align-items:start;width:min(1040px,100% - 40px)}.mix>div:first-child{grid-column:1/-1}.mix h2{margin:0 0 8px}.mix .intro{margin:0!important}
+.me3d{position:relative;aspect-ratio:1;border-radius:clamp(20px,3vw,34px);overflow:hidden;transition:background-color .3s}.me3d img{position:absolute;inset:0;width:100%;height:100%}
+.mix .pop{animation:pixpop .3s cubic-bezier(.2,1.6,.4,1)}@keyframes pixpop{from{transform:translateY(-3%) scale(.97)}}
+.mix .view .btn{width:100%;margin-top:14px}
+.cats{display:flex;flex-wrap:wrap;gap:6px}#leaf .cats .btn{min-height:44px;padding:0 15px;font-size:14px;background:none;color:var(--tx);border-color:var(--ln)}#leaf .cats .btn[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac)}
+@media(hover:hover){#leaf .cats .btn[aria-pressed=false]:hover{background:var(--ln)}}
+.bin{margin-top:18px}.bin h3{font-size:19px;margin:0 0 10px;line-height:1.25}.bin h3 span{color:var(--mu);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;padding:3px}
+.opts button{aspect-ratio:1;padding:0;border:0;border-radius:14px;background-color:#aeb2ea;color:#111;font:700 14px/1 Urbanist,system-ui,sans-serif;cursor:pointer}
+.opts button[aria-pressed=true]{outline:3px solid var(--ac);outline-offset:0;box-shadow:inset 0 0 0 3px var(--pn)}#leaf .opts button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+@media(hover:hover){.opts button:hover{background-color:#d3d5f7}.opts button.sw:hover{filter:brightness(1.12)}}
+@media(min-width:761px){.bins{min-height:580px}}
+@media(max-width:760px){.mix{grid-template-columns:minmax(0,1fr)}.opts.many{grid-template:repeat(2,64px)/none;grid-auto-flow:column;grid-auto-columns:64px;overflow-x:auto;margin-right:-20px;padding-right:20px}}
 @media(max-width:620px){.split,.two.odd{grid-template-columns:minmax(0,1fr)}.shot em{position:static;display:block;max-width:none;background:none;padding:9px 2px 0;text-align:left;font-size:15px}.shot em::before,.shot em::after{display:none}.next b{font-size:19px}}
 </style>
 <section id="contact" aria-labelledby="h-contact"><div><div class="wrap out" id="out">
@@ -221,6 +243,7 @@ header>div{justify-self:end;display:flex;gap:8px}
 <button class="btn" id="still" type="button" aria-label="Pause background motion" title="Pause background motion"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5.500 3v12M12.500 3v12" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"/></svg><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
 <noscript><style>#bag,#out,.fact{opacity:1!important}.fact{grid-template-rows:1fr!important}</style></noscript>
 <script src="projects.js"></script>
+<script src="pixio.js"></script>
 <script src="photos.js"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -237,10 +260,13 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),proj=NS('
 const arrowOut='<svg width="17" height="17" viewBox="0 0 24 24" style="margin-left:9px" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 NS('grid').innerHTML=PROJECTS.map((q,i)=>`<div class="stop" role="listitem"><a class="card" href="#${q.slug}" id="c${i}" data-k="${i}" data-cur="arrow"><span class="pic"><img src="${esc(q.thumb)}" alt="" width="1120" height="630"><i class="go"><svg width="20" height="20" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14h19M15 6l8 8-8 8" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><h3>${esc(q.title)}</h3><p>${esc(q.line)}</p></a><i class="pin"></i></div>`).join('');
 const shot=m=>`<button class="shot${/flyer/.test(m.src)?' low':/logo.webp/.test(m.src)&&/congress/.test(m.src)?' pad':''}" type="button" data-src="${esc(m.src)}"><span><img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy" decoding="async"></span><em>${esc(m.cap)}</em></button>`;
+const PZ=still?'':`<button class="btn" type="button" data-pz><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5.500 3v12M12.500 3v12" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"/></svg><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>`,PXI='img/pixio/',tile=([n,t],k,dup)=>`<button class="tile" type="button" data-src="${PXI}full/${n}.webp" tabindex="${k||dup?-1:0}"${dup?' aria-hidden="true"':''}><img src="${PXI}wall/${n}.webp" alt="${dup?'':esc(t)}" width="480" height="480" draggable="false"></button>`;
 const part=a=>{const hd=(a.title?`<h2>${esc(a.title)}</h2>`:'')+(a.intro?`<p class="intro">${esc(a.intro)}</p>`:'');
  if(a.layout==='video')return`<section class="part demo"><div class="phone"><video src="${esc(a.video.src)}" poster="${esc(a.video.poster)}" width="${a.video.w}" height="${a.video.h}" aria-label="${esc(a.video.alt)}" muted loop playsinline preload="metadata"></video></div><div>${hd}<ol>${a.steps.map(([t,b,c])=>`<li data-t="${t}"><b>${esc(b)}</b>${esc(c)}</li>`).join('')}</ol><button class="btn" type="button" data-play>Play</button></div></section>`;
  if(a.layout==='steps')return`<section class="part steps">${hd}<ol>${a.steps.map(([b,c])=>`<li><b>${esc(b)}</b>${esc(c)}</li>`).join('')}</ol></section>`;
  if(a.layout==='cards')return`<section class="part cards">${hd}${a.cards.map(c=>`<div><img src="${esc(c.src)}" alt="${esc(c.alt)}" width="${c.w}" height="${c.h}" loading="lazy" decoding="async"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>`).join('')}</section>`;
+ if(a.layout==='pixio-wall')return`<section class="wall${still?' fixed':''}"><div>${hd}${PZ}</div>${PIXIO.wall.map(r=>`<div class="lane"><div class="belt">${r.map((c,k)=>tile(c,k)).join('')}${still?'':r.map((c,k)=>tile(c,k,1)).join('')}</div></div>`).join('')}</section>`;
+ if(a.layout==='pixio-mixer')return`<section class="part mix"><div>${hd}</div><div class="view"><div class="me3d" role="img"></div><button class="btn" type="button" data-rnd>Randomize</button></div><div><div class="cats" role="group" aria-label="Trait type"></div><div class="bins"></div></div></section>`;
  const im=a.images.map(shot).join(''),h=hd,n=a.note?`<p>${esc(a.note)}</p>`:'';
  if(a.layout==='split')return`<section class="part split">${im}<div>${h}${n}</div></section>`;
  const q=a.images.map(m=>m.w/m.h),odd=a.layout==='two'&&a.images.length===2;return`<section class="part ${a.layout}${odd?Math.max(...q)-Math.min(...q)>.3?' odd':' even':''}">${h}${im}${n}</section>`};
@@ -253,13 +279,44 @@ function fill(i){const q=PROJECTS[i],nx=PROJECTS[(i+1)%PROJECTS.length];
  <div class="media">${q.parts.map(part).join('')}</div>
  <button class="next" type="button" data-cur="arrow"><img src="${esc(nx.thumb)}" alt=""><span>Next project:<b>${esc(nx.title)}</b></span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  <div class="foot">${$('.row').innerHTML.replace(/btn b/g,'btn')}<button class="btn" type="button" id="up" aria-label="Back to top"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
- roll.scrollTop=0;demo();seeing&&seeing.disconnect();const all=roll.querySelectorAll('.shot');
+ roll.scrollTop=0;demo();pixio();seeing&&seeing.disconnect();const all=roll.querySelectorAll('.shot');
  if(still||!window.IntersectionObserver)all.forEach(e=>e.classList.add('in'));else{seeing=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');else if(e.boundingClientRect.top>0)e.target.classList.remove('in')}),{root:roll});all.forEach(e=>seeing.observe(e))}}
 /* the app demo plays only while it is on screen, and never by itself when reduced motion is on */
 function demo(){const v=roll.querySelector('.demo video');if(!v)return;const b=roll.querySelector('[data-play]'),li=[...roll.querySelectorAll('.demo li')];let off=still;
  const go=()=>{const p=v.play();p&&p.catch(()=>{})},mark=()=>li.forEach((e,n)=>e.classList.toggle('now',v.currentTime>=+e.dataset.t&&(n===li.length-1||v.currentTime<+li[n+1].dataset.t))),name=()=>b.textContent=v.paused?'Play demo':'Pause demo';
  v.muted=true;v.ontimeupdate=mark;v.onplay=v.onpause=name;b.onclick=()=>{off=!v.paused;off?v.pause():go()};mark();name();
  if(window.IntersectionObserver)new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?off||go():v.pause()),{root:roll,threshold:.25}).observe(v);else off||go()}
+/* Project Pixio */
+function pixio(){const wl=roll.querySelector('.wall'),mx=roll.querySelector('.mix');if(!wl||!mx)return;
+ let held=still||document.body.classList.contains('paused');const RAR=PIXIO.rarity,rnd=n=>Math.floor(Math.random()*n),each=(l,f)=>[...l].forEach(f);
+ /* the wall: rows drift opposite ways, stop under the mouse, and can be dragged or stepped through with the arrow keys */
+ const belts=[];let on=false;const run=()=>belts.forEach(b=>on&&!held&&!b.stop&&!b.drag?b.a.play():b.a.pause());
+ each(wl.querySelectorAll('.lane'),(ln,r)=>{const belt=ln.firstElementChild,T=[...belt.children].slice(0,PIXIO.wall[r].length);let b=null;
+  if(!still){const half=()=>belt.scrollWidth/2,D=T.length*(7600+r*900);b={a:belt.animate([{transform:'none'},{transform:'translateX(-50%)'}],{duration:D,iterations:1/0,direction:r%2?'reverse':'normal'}),stop:false,drag:null};b.a.pause();b.a.currentTime=D*(20+r*.3);belts.push(b);
+   const pos=()=>{const p=b.a.effect.getComputedTiming().progress||0;return p*half()},put=x=>{const h=half();x=((x%h)+h)%h;b.a.currentTime=D*20+(r%2?1-x/h:x/h)*D};b.to=t=>put(t.offsetLeft+t.offsetWidth/2-ln.clientWidth/2-belt.offsetLeft);
+   ln.onpointerenter=e=>{if(e.pointerType==='mouse'){b.stop=true;run()}};ln.onpointerleave=e=>{if(e.pointerType==='mouse'){b.stop=false;run()}};
+   ln.onpointerdown=e=>{if(e.button)return;b.moved=false;b.drag={x:e.clientX,p:pos(),id:e.pointerId};run()};
+   ln.onpointermove=e=>{if(!b.drag||e.pointerId!==b.drag.id)return;const d=e.clientX-b.drag.x;if(!b.moved&&Math.abs(d)>6){b.moved=true;try{ln.setPointerCapture(e.pointerId)}catch(x){}}if(b.moved)put(b.drag.p-d)};
+   ln.onpointerup=ln.onpointercancel=()=>{b.drag=null;run()};ln.addEventListener('click',e=>{if(b.moved){b.moved=false;e.stopPropagation()}},true);
+   ln.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){b.stop=true;run();b.to(e.target)}});ln.addEventListener('focusout',()=>{b.stop=false;run()})}
+  ln.onkeydown=e=>{const i=T.indexOf(document.activeElement),s={ArrowRight:1,ArrowLeft:-1}[e.key];if(i<0||!s)return;e.preventDefault();const t=T[(i+s+T.length)%T.length];T.forEach(x=>x.tabIndex=x===t?0:-1);t.focus({preventScroll:!still})}});
+ const btns=roll.querySelectorAll('[data-pz]'),hold=v=>{held=v;roll.classList.toggle('held',v);each(btns,b=>{b.setAttribute('aria-label',v?'Play animation':'Pause animation');b.title=v?'Play':'Pause'});run()};each(btns,b=>b.onclick=()=>hold(!held));hold(held);
+ if(window.IntersectionObserver)new IntersectionObserver(l=>{on=l[l.length-1].isIntersecting;run()},{root:roll}).observe(wl);else{on=true;run()}
+ /* Build a Pixio */
+ const X=PIXIO.traits,box=mx.querySelector('.me3d'),order=['hoodie','print','head','eyes','brows','mouth','laser'],lay={},opt=['print','laser'];
+ const cats=[['Head',[['head','Head']]],['Hoodie',[['hoodie','Hoodie'],['print','Print']]],['Face',[['eyes','Eyes'],['brows','Eyebrows'],['mouth','Mouth']]],['Laser',[['laser','Laser']]],['Background',[['bg','Background']]]];
+ const by=(k,n)=>X[k].findIndex(t=>t[0]===n),pick={head:by('head','Storm Cloud'),hoodie:by('hoodie','Ice Hoodie'),bg:by('bg','Slate Blue'),eyes:by('eyes','Spiral'),brows:by('brows','Mad'),mouth:by('mouth','Frown'),print:-1,laser:-1};
+ order.forEach(k=>{const e=lay[k]=new Image;e.alt='';e.width=e.height=1080;e.hidden=true;box.append(e)});
+ const label=k=>pick[k]<0?'None':X[k][pick[k]][0]+' · '+RAR[X[k][pick[k]][1]];
+ const wear=(ks,pop)=>{ks.forEach(k=>{if(k==='bg'){box.style.backgroundColor=X.bg[pick.bg][2];return}const e=lay[k],i=pick[k];if(i<0){e.hidden=true;e.removeAttribute('src');return}const src=PXI+'layers/'+X[k][i][2]+'.webp',l=new Image;l.src=src;const set=()=>{if(pick[k]!==i)return;e.src=src;e.hidden=false;if(pop&&!still){e.classList.remove('pop');e.offsetWidth;e.classList.add('pop')}};(l.decode?l.decode():Promise.resolve()).then(set,set)});
+  box.setAttribute('aria-label','Your Pixio: '+['bg',...order].filter(k=>pick[k]>=0).map(k=>X[k][pick[k]][0]+(k==='bg'?' background':/^(hoodie|print|laser)$/.test(k)?'':' '+k)).join(', '))};
+ let tab=0;const bins=mx.querySelector('.bins'),bar=mx.querySelector('.cats');bar.innerHTML=cats.map(([n],i)=>`<button class="btn" type="button" data-i="${i}">${n}</button>`).join('');
+ const sync=()=>{each(bar.children,(b,i)=>b.setAttribute('aria-pressed',i===tab));each(bins.children,s=>{const k=s.dataset.k;s.querySelector('span').textContent=label(k);each(s.querySelectorAll('button'),b=>b.setAttribute('aria-pressed',+b.dataset.o===pick[k]))})};
+ const show=i=>{tab=i;bins.innerHTML=cats[i][1].map(([k,n])=>`<section class="bin" data-k="${k}"><h3>${n} <span></span></h3><div class="opts${X[k].length>12?' many':''}">${opt.includes(k)?'<button type="button" data-o="-1">None</button>':''}${X[k].map((t,o)=>`<button type="button" data-o="${o}" aria-label="${esc(t[0])}, ${RAR[t[1]]}" title="${esc(t[0])}" ${k==='bg'?`class="sw" style="background-color:${t[2]}"`:`style="background-image:url(${PXI}thumbs.webp);background-size:800% 800%;background-position:${t[3]%8/7*100}% ${Math.floor(t[3]/8)/7*100}%"`}></button>`).join('')}</div></section>`).join('');sync()};
+ bar.onclick=e=>{const b=e.target.closest('button');b&&show(+b.dataset.i)};
+ bins.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.closest('.bin').dataset.k;pick[k]=+b.dataset.o;wear([k],true);sync()};
+ mx.querySelector('[data-rnd]').onclick=()=>{const all=['bg',...order];all.forEach(k=>pick[k]=k==='laser'?(rnd(3)?-1:rnd(X[k].length)):k==='print'?rnd(3)-1:rnd(X[k].length));wear(all,true);sync()};
+ wear(['bg',...order]);show(0)}
 const bg=()=>[...document.body.children].filter(e=>!['proj','cur','zoom'].includes(e.id)&&!/SCRIPT|STYLE/.test(e.tagName));
 function show(i){if(i===cur)return;const was=cur;cur=i;clearTimeout(busy);document.documentElement.style.cursor='';say('');
  /* like the arrow on david-hckh.com: after a click it stays put in the new project's colour until the mouse moves */
@@ -273,7 +330,7 @@ const open=(i,swap)=>{if(swap)history.replaceState(null,'','#'+PROJECTS[i].slug)
 const shut=()=>{if(fromUs){fromUs=false;history.back();setTimeout(()=>{if(cur>=0&&!fromUs){history.replaceState(null,'','#start');show(-1)}},160)}else{history.replaceState(null,'','#start');show(-1)}};
 addEventListener('hashchange',read);
 $$('.card').forEach(c=>c.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open(+c.dataset.k)});NS('back').onclick=shut;
-roll.onclick=e=>{const a=e.target.closest('.shot');if(a){const m=zoom.firstElementChild;m.src=a.dataset.src;m.alt=a.querySelector('img').alt;zoom.className='';zoom.showModal()}else if(e.target.closest('.next'))open((cur+1)%PROJECTS.length,true);else if(e.target.closest('#up'))roll.scrollTo({top:0,behavior:still?'auto':'smooth'})};
+roll.onclick=e=>{const a=e.target.closest('.shot,.tile');if(a){const m=zoom.firstElementChild;m.src=a.dataset.src;m.alt=a.querySelector('img').alt;zoom.className='';zoom.showModal()}else if(e.target.closest('.next'))open((cur+1)%PROJECTS.length,true);else if(e.target.closest('#up'))roll.scrollTo({top:0,behavior:still?'auto':'smooth'})};
 /* a polaroid grows out of its place on the railing, and drops back there when closed */
 let polaAt=null;const polaFrom=()=>{const b=zoom.getBoundingClientRect(),q=polaAt();return`translate(${q.x-b.left-b.width/2}px,${q.y-b.top-b.height/2}px) scale(${q.h/b.height}) rotate(${q.r}rad)`};
 function showPhoto(o,at){const m=zoom.firstElementChild,go=()=>{if(zoom.open)return;polaAt=at;zoom.className='pola';zoom.querySelector('p').textContent=o.cap;setCur(null);say('');zoom.showModal();if(!still&&at)zoom.animate([{transform:polaFrom()},{transform:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'})};m.alt=o.alt;if(m.getAttribute('src')!==o.src)m.src=o.src;(m.decode?m.decode():Promise.resolve()).then(go,go)}

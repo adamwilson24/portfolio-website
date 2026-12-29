@@ -2,6 +2,7 @@
    theme: page, panel, lines, text, soft text, accent, text on accent
    layout: "full" = one image per row, "two" = side by side, "split" = image beside text,
            "video" = a phone recording with captions, "steps" = a row of short steps, "cards" = image, title and text.
+           "pixio-wall" and "pixio-mixer" are only for Project Pixio; their pictures are listed in pixio.js.
    Any layout can also have an "intro" under its title */
 const PROJECTS = [
   {
@@ -589,17 +590,13 @@ const PROJECTS = [
     "live": "https://adamwilson24.github.io/projectpixio.github.io/",
     "parts": [
       {
-        "layout": "full",
-        "images": [
-          {
-            "src": "img/projects/pixio-collection.webp",
-            "w": 1792,
-            "h": 1396,
-            "alt": "Grid of 56 rendered Pixio characters, each with a different head, hoodie, and background",
-            "cap": "Rendered characters — each with its own metadata and trait rarities"
-          }
-        ],
+        "layout": "pixio-wall",
         "title": "The collection"
+      },
+      {
+        "layout": "pixio-mixer",
+        "title": "Build a Pixio",
+        "intro": "Mix the real traits from the collection. There are 4.9 million combinations."
       },
       {
         "layout": "full",
@@ -623,16 +620,23 @@ const PROJECTS = [
             "h": 818,
             "alt": "Project Pixio minting website screenshot",
             "cap": "Website with wallet connection"
-          },
+          }
+        ],
+        "title": "The website"
+      },
+      {
+        "layout": "split",
+        "title": "The logo",
+        "images": [
           {
             "src": "img/projects/pixio-logo.webp",
             "w": 900,
             "h": 900,
-            "alt": "Project Pixio brand logo",
-            "cap": "Brand logo"
+            "alt": "Project Pixio logo: two mirrored letter Ps forming the sides of a black cube on a yellow background",
+            "cap": ""
           }
         ],
-        "title": "The website & brand"
+        "note": "Two mirrored Ps, for Project Pixio, wrap around the corner to form the sides of a cube, the same shape as every character's head. The opening in each P doubles as an eye, so the logo also reads as a Pixio's face."
       }
     ]
   },
