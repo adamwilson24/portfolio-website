@@ -1,7 +1,263 @@
 /* Your projects. Edit the text here, or add another { ... } block and the page builds itself.
    theme: page, panel, lines, text, soft text, accent, text on accent
-   layout: "full" = one image per row, "two" = side by side, "split" = image beside text */
+   layout: "full" = one image per row, "two" = side by side, "split" = image beside text,
+           "video" = a phone recording with captions, "steps" = a row of short steps, "cards" = image, title and text.
+   Any layout can also have an "intro" under its title */
 const PROJECTS = [
+  {
+    "slug": "stocked",
+    "title": "Stocked",
+    "line": "A Grocery App That Remembers Your List and Your Diet",
+    "thumb": "img/projects/thumb-stocked.webp",
+    "theme": [
+      "#0f3d2a",
+      "#17543a",
+      "#2f7a57",
+      "#ffffff",
+      "#c4e0d0",
+      "#ffd766",
+      "#2b2100"
+    ],
+    "tags": [
+      "UX Research",
+      "App Design",
+      "Figma",
+      "Prototyping"
+    ],
+    "text": [
+      "For my human-computer interaction class, my team studied how college students shop for groceries. We watched three students do their real shopping, two in an app and one walking through the store, and asked questions as they went. Their lists lived in a notes app or in their heads, and one of them could only find out what he could eat by reading labels.",
+      "We turned what we saw into two features: a shopping list built into the app, and a dietary filter you set once. We sketched them, built a Figma prototype, and tested it with three people.",
+      "After the class ended, I took what we learned and designed Stocked, a new version of the app, in Figma, then built it so you can actually use it. It's a concept, and this version hasn't been tested with users yet."
+    ],
+    "facts": [
+      [
+        "Role",
+        "UX Research & Design"
+      ],
+      [
+        "Team",
+        "Justin Buschke, Lochlainn Whale, and me"
+      ],
+      [
+        "Year",
+        "Fall 2026"
+      ],
+      [
+        "Tools",
+        "Figma, HTML, CSS, JavaScript"
+      ]
+    ],
+    "live": "https://adamwilson24.github.io/stocked/",
+    "parts": [
+      {
+        "layout": "video",
+        "title": "See it work",
+        "video": {
+          "src": "img/projects/stocked-demo.mp4",
+          "poster": "img/projects/stocked-demo-poster.webp",
+          "w": 720,
+          "h": 1566,
+          "alt": "Screen recording of the Stocked app. Someone opens the shopping list, taps Noodles, turns on the gluten-free filter, adds rice noodles, and sees noodles checked off the list."
+        },
+        "steps": [
+          [
+            0,
+            "Start from the list",
+            "Tap an item to search for it."
+          ],
+          [
+            4.4,
+            "Filter once",
+            "Turn on gluten-free, and only food that fits stays."
+          ],
+          [
+            8.4,
+            "It checks itself off",
+            "Add the noodles, and the list and total update."
+          ]
+        ]
+      },
+      {
+        "layout": "steps",
+        "title": "How we got there",
+        "steps": [
+          [
+            "Watch",
+            "Three students, shopping for real"
+          ],
+          [
+            "Sort",
+            "Every observation, grouped by theme"
+          ],
+          [
+            "Prioritize",
+            "What matters most, in the center"
+          ],
+          [
+            "Sketch",
+            "Storyboards, then screens"
+          ],
+          [
+            "Test",
+            "Two tasks, three people"
+          ],
+          [
+            "Redesign",
+            "A new app in Figma and code"
+          ]
+        ]
+      },
+      {
+        "layout": "two",
+        "title": "Watch: contextual inquiry",
+        "intro": "We watched three students do their real grocery shopping.",
+        "images": [
+          {
+            "src": "img/projects/stocked-model-home.webp",
+            "w": 1000,
+            "h": 1000,
+            "alt": "Hand-drawn floor plan of one shopper's apartment, showing the path from checking the fridge, to ordering on the couch, to picking up the delivery at the door",
+            "cap": "One shopper's path through home"
+          },
+          {
+            "src": "img/projects/stocked-model-pressures.webp",
+            "w": 1000,
+            "h": 1000,
+            "alt": "Hand-drawn diagram of what shapes student shoppers: price, travel, time, store competition, and health",
+            "cap": "What shapes the decisions"
+          }
+        ]
+      },
+      {
+        "layout": "full",
+        "title": "Sort: affinity diagram",
+        "intro": "We grouped what we saw into eight themes.",
+        "images": [
+          {
+            "src": "img/projects/stocked-affinity.webp",
+            "w": 1800,
+            "h": 1000,
+            "alt": "Affinity diagram with eight themes: planning, browsing, dietary restrictions, budget, delivery, inventory, convenience, and opinions of apps. Notes are colored by shopper. Examples: no written list, restrictions caught only by checking the label, buys extra products to get free delivery",
+            "cap": "A selection from our affinity diagram, redrawn"
+          }
+        ]
+      },
+      {
+        "layout": "full",
+        "title": "Prioritize: bullseye diagram",
+        "intro": "The closer to the center, the more it mattered.",
+        "images": [
+          {
+            "src": "img/projects/stocked-bullseye.webp",
+            "w": 1800,
+            "h": 1330,
+            "alt": "Bullseye diagram with three rings. Closest to the center: referring to a list on a phone, reordering past items, meal ideas from the shelf, payment presets, and tracking the pantry in his head. Kitchen size, store hours, and delivery errors sit in the outer ring",
+            "cap": "A selection from our bullseye, redrawn"
+          }
+        ]
+      },
+      {
+        "layout": "two",
+        "title": "Sketch: storyboards and screens",
+        "intro": "We drew the problems first, then the screens.",
+        "images": [
+          {
+            "src": "img/projects/stocked-storyboard-list.webp",
+            "w": 1080,
+            "h": 1080,
+            "alt": "Four-panel storyboard: a student makes a list in his head at home, walks to the store, and forgets it in the aisles",
+            "cap": "The list you forget"
+          },
+          {
+            "src": "img/projects/stocked-storyboard-diet.webp",
+            "w": 1080,
+            "h": 1080,
+            "alt": "Four-panel storyboard: a shopper scrolls to find a lactose-free dessert, turns on a lactose-free setting, and finds one right away",
+            "cap": "The label you have to hunt for"
+          }
+        ]
+      },
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/stocked-sketch.webp",
+            "w": 1620,
+            "h": 1773,
+            "alt": "Hand-drawn sketches of six app screens with arrows between them: main screen, dietary preferences, reorder, list, checkout, and order tracking",
+            "cap": "Then the whole app, on paper"
+          }
+        ]
+      },
+      {
+        "layout": "cards",
+        "title": "Test: usability testing",
+        "intro": "Three people tried our prototype. These are the fixes that came out of it.",
+        "cards": [
+          {
+            "src": "img/projects/stocked-fix-list.webp",
+            "w": 900,
+            "h": 540,
+            "alt": "Stocked shopping list with Avocado typed into the Add an item field",
+            "title": "Add your own items",
+            "text": "“How do I add to it?”"
+          },
+          {
+            "src": "img/projects/stocked-fix-chip.webp",
+            "w": 900,
+            "h": 540,
+            "alt": "Stocked home screen with two filters on, labeled Lactose-free and Almond-free",
+            "title": "Clearer filter names",
+            "text": "“Why is it filtering for almonds?”"
+          },
+          {
+            "src": "img/projects/stocked-fix-row.webp",
+            "w": 900,
+            "h": 540,
+            "alt": "Stocked dietary preferences with large rows for Lactose-free, Gluten-free, Vegan, and Nuts",
+            "title": "Bigger tap targets",
+            "text": "Testers tapped the name, not the checkbox."
+          },
+          {
+            "src": "img/projects/stocked-fix-toast.webp",
+            "w": 900,
+            "h": 540,
+            "alt": "Stocked message reading Rice noodles added and checked off your list, above the updated total",
+            "title": "Feedback on every add",
+            "text": "Nothing showed that an item was added."
+          }
+        ]
+      },
+      {
+        "layout": "full",
+        "title": "Redesign: Stocked in Figma",
+        "intro": "The new app, designed as 25 connected screens.",
+        "images": [
+          {
+            "src": "img/projects/stocked-figma.webp",
+            "w": 2520,
+            "h": 1551,
+            "alt": "Figma board with 25 Stocked screens in three rows: finding noodles with the list, the list checking itself off, and reordering and checking out",
+            "cap": "All 25 screens"
+          },
+          {
+            "src": "img/projects/stocked-find.webp",
+            "w": 1800,
+            "h": 1270,
+            "alt": "Three Stocked screens: Home, search results for noodles with the gluten-free filter on, and the shopping list with noodles checked off",
+            "cap": "Find it, filter it, and it checks itself off"
+          },
+          {
+            "src": "img/projects/stocked-checkout.webp",
+            "w": 1800,
+            "h": 1270,
+            "alt": "Three Stocked screens: a cart warning that sourdough contains wheat, past orders to reorder, and the order confirmation",
+            "cap": "A cart that knows your diet"
+          }
+        ]
+      }
+    ]
+  },
   {
     "slug": "shop-the-squad",
     "title": "Shop the Squad",
@@ -465,95 +721,6 @@ const PROJECTS = [
           }
         ],
         "title": "Inside the app"
-      }
-    ]
-  },
-  {
-    "slug": "guidance-guru",
-    "title": "Guidance Guru",
-    "line": "Virtual School Counselor · Congressional App Challenge",
-    "thumb": "img/projects/thumb-guidance-guru.webp",
-    "theme": [
-      "#232a5e",
-      "#323b7d",
-      "#4b56a3",
-      "#ffffff",
-      "#c5cbef",
-      "#ff9f6e",
-      "#331404"
-    ],
-    "tags": [
-      "Education",
-      "UX Design",
-      "JavaScript",
-      "App Challenge"
-    ],
-    "text": [
-      "After Mathware won, our team came back the next year with a new entry for the Congressional App Challenge: Guidance Guru. We didn't win this time, but it was a bigger, more ambitious app to design and build.",
-      "Guidance Guru is a virtual school counselor. Instead of waiting for a meeting to figure out what to take next year, a student can just ask. The chat walks them through it — what subject they need, the last class they took, whether it was honors — and points them toward the right next course.",
-      "There's also a full Course Guide: every class shown as a card with its credits and which grades can take it, with filters to narrow it down, plus a light and dark mode toggle."
-    ],
-    "facts": [
-      [
-        "Role",
-        "Designer & Developer"
-      ],
-      [
-        "Team",
-        "Adam Wilson, Mason McManus, Carter Lator, Miles Trompeter"
-      ],
-      [
-        "Year",
-        "2023"
-      ],
-      [
-        "Result",
-        "Competition Entry"
-      ]
-    ],
-    "live": "https://nimblevalley.github.io/congressional-app-challenge-2023/index.html",
-    "video": "https://www.youtube.com/watch?v=x-U-YkumZ_Y",
-    "parts": [
-      {
-        "layout": "full",
-        "images": [
-          {
-            "src": "img/projects/guidance-guru-home.webp",
-            "w": 1468,
-            "h": 788,
-            "alt": "Guidance Guru home screen with Start and About buttons",
-            "cap": "Home screen"
-          },
-          {
-            "src": "img/projects/guidance-guru-chat.webp",
-            "w": 1002,
-            "h": 561,
-            "alt": "Chat where the virtual counselor asks about the student's last math class",
-            "cap": "Chat — ask what to take next"
-          },
-          {
-            "src": "img/projects/guidance-guru-courses.webp",
-            "w": 1452,
-            "h": 780,
-            "alt": "Course Guide grid of class cards showing credits and available grades, with filters",
-            "cap": "Course Guide — filter every class"
-          }
-        ],
-        "title": "The app"
-      },
-      {
-        "layout": "split",
-        "images": [
-          {
-            "src": "img/projects/congressional-app-challenge-logo.webp",
-            "w": 1340,
-            "h": 960,
-            "alt": "Congressional App Challenge logo",
-            "cap": "Congressional App Challenge"
-          }
-        ],
-        "title": "The Congressional App Challenge",
-        "note": "A competition run by the U.S. House of Representatives where high school students design and code an original app. Each congressional district picks its own winner, and winners are invited to present at House of Code in Washington, D.C. Our team won Wisconsin's 6th District the year before with Mathware; Guidance Guru was our follow-up entry."
       }
     ]
   },

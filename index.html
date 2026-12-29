@@ -197,6 +197,15 @@ header>div{justify-self:end;display:flex;gap:8px}
 @media(max-width:860px){.lead{grid-template-columns:minmax(0,1fr);padding:96px 0 44px;gap:28px}.info{grid-template-columns:repeat(2,minmax(0,1fr))}#leaf .top{height:70px;padding:0 14px}}
 .shot.pad span{background:#fff;padding:7%}.shot.low em{position:static;display:block;max-width:none;background:none;padding:10px 2px 0;text-align:left}.shot.low em::before,.shot.low em::after{display:none}
 .split .shot em{position:static;display:block;max-width:none;background:none;padding:10px 2px 0;text-align:left}.split .shot em::before,.split .shot em::after{display:none}
+.part .intro{margin:0;max-width:41em;color:var(--mu);font-size:18px;line-height:1.45}.part h2+.intro{margin-top:calc(clamp(24px,3.4vw,44px)*-.3)}.two .intro{grid-column:1/-1;margin:-12px 0 6px!important}
+.demo{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:center;justify-content:center;gap:28px clamp(32px,7vw,88px)}
+.phone{border:9px solid #0b1510;border-radius:46px;overflow:hidden;background:#f2f4f2;box-shadow:0 22px 44px #0004}.phone video{display:block;width:100%;height:auto}
+.demo h2{margin:0 0 18px}.demo ol,.steps ol{list-style:none;margin:0;padding:0}.demo li{padding:14px 0 14px 20px;border-left:4px solid var(--ln);color:var(--mu);line-height:1.4;transition:border-color .3s,color .3s}.demo li b{display:block;font-size:21px;font-weight:800;line-height:1.25}.demo li.now{border-color:var(--ac);color:var(--tx)}.demo .btn{margin-top:24px}
+.steps ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 18px}.steps li{position:relative;padding-top:30px;color:var(--mu);font-size:16px;line-height:1.35}.steps li b{display:block;color:var(--tx);font-size:20px;font-weight:800;margin-bottom:3px}
+.steps li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--ac)}.steps li:not(:last-child)::after{content:"";position:absolute;left:26px;right:-10px;top:6px;border-top:4px dotted var(--ln)}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}.cards h2,.cards .intro{grid-column:1/-1}.cards h2{margin:0}.cards .intro{margin:-24px 0 0!important}.cards img{display:block;width:100%;height:auto;border-radius:16px}.cards h3{font-size:21px;font-weight:800;line-height:1.2;margin:16px 0 6px}.cards p{color:var(--mu);line-height:1.45;margin:0}
+@media(max-width:860px){.steps ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.demo,.cards{grid-template-columns:minmax(0,1fr)}.phone{width:min(300px,82%);margin:auto}.steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}.part .intro{font-size:17px}}
 @media(max-width:620px){.split,.two.odd{grid-template-columns:minmax(0,1fr)}.shot em{position:static;display:block;max-width:none;background:none;padding:9px 2px 0;text-align:left;font-size:15px}.shot em::before,.shot em::after{display:none}.next b{font-size:19px}}
 </style>
 <section id="contact" aria-labelledby="h-contact"><div><div class="wrap out" id="out">
@@ -228,7 +237,11 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),proj=NS('
 const arrowOut='<svg width="17" height="17" viewBox="0 0 24 24" style="margin-left:9px" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 NS('grid').innerHTML=PROJECTS.map((q,i)=>`<div class="stop" role="listitem"><a class="card" href="#${q.slug}" id="c${i}" data-k="${i}" data-cur="arrow"><span class="pic"><img src="${esc(q.thumb)}" alt="" width="1120" height="630"><i class="go"><svg width="20" height="20" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14h19M15 6l8 8-8 8" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><h3>${esc(q.title)}</h3><p>${esc(q.line)}</p></a><i class="pin"></i></div>`).join('');
 const shot=m=>`<button class="shot${/flyer/.test(m.src)?' low':/logo.webp/.test(m.src)&&/congress/.test(m.src)?' pad':''}" type="button" data-src="${esc(m.src)}"><span><img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy" decoding="async"></span><em>${esc(m.cap)}</em></button>`;
-const part=a=>{const im=a.images.map(shot).join(''),h=a.title?`<h2>${esc(a.title)}</h2>`:'',n=a.note?`<p>${esc(a.note)}</p>`:'';
+const part=a=>{const hd=(a.title?`<h2>${esc(a.title)}</h2>`:'')+(a.intro?`<p class="intro">${esc(a.intro)}</p>`:'');
+ if(a.layout==='video')return`<section class="part demo"><div class="phone"><video src="${esc(a.video.src)}" poster="${esc(a.video.poster)}" width="${a.video.w}" height="${a.video.h}" aria-label="${esc(a.video.alt)}" muted loop playsinline preload="metadata"></video></div><div>${hd}<ol>${a.steps.map(([t,b,c])=>`<li data-t="${t}"><b>${esc(b)}</b>${esc(c)}</li>`).join('')}</ol><button class="btn" type="button" data-play>Play</button></div></section>`;
+ if(a.layout==='steps')return`<section class="part steps">${hd}<ol>${a.steps.map(([b,c])=>`<li><b>${esc(b)}</b>${esc(c)}</li>`).join('')}</ol></section>`;
+ if(a.layout==='cards')return`<section class="part cards">${hd}${a.cards.map(c=>`<div><img src="${esc(c.src)}" alt="${esc(c.alt)}" width="${c.w}" height="${c.h}" loading="lazy" decoding="async"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>`).join('')}</section>`;
+ const im=a.images.map(shot).join(''),h=hd,n=a.note?`<p>${esc(a.note)}</p>`:'';
  if(a.layout==='split')return`<section class="part split">${im}<div>${h}${n}</div></section>`;
  const q=a.images.map(m=>m.w/m.h),odd=a.layout==='two'&&a.images.length===2;return`<section class="part ${a.layout}${odd?Math.max(...q)-Math.min(...q)>.3?' odd':' even':''}">${h}${im}${n}</section>`};
 let cur=-1,fromUs=false,lastFocus=null,busy=0,seeing=null;
@@ -240,8 +253,13 @@ function fill(i){const q=PROJECTS[i],nx=PROJECTS[(i+1)%PROJECTS.length];
  <div class="media">${q.parts.map(part).join('')}</div>
  <button class="next" type="button" data-cur="arrow"><img src="${esc(nx.thumb)}" alt=""><span>Next project:<b>${esc(nx.title)}</b></span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  <div class="foot">${$('.row').innerHTML.replace(/btn b/g,'btn')}<button class="btn" type="button" id="up" aria-label="Back to top"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
- roll.scrollTop=0;seeing&&seeing.disconnect();const all=roll.querySelectorAll('.shot');
+ roll.scrollTop=0;demo();seeing&&seeing.disconnect();const all=roll.querySelectorAll('.shot');
  if(still||!window.IntersectionObserver)all.forEach(e=>e.classList.add('in'));else{seeing=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');else if(e.boundingClientRect.top>0)e.target.classList.remove('in')}),{root:roll});all.forEach(e=>seeing.observe(e))}}
+/* the app demo plays only while it is on screen, and never by itself when reduced motion is on */
+function demo(){const v=roll.querySelector('.demo video');if(!v)return;const b=roll.querySelector('[data-play]'),li=[...roll.querySelectorAll('.demo li')];let off=still;
+ const go=()=>{const p=v.play();p&&p.catch(()=>{})},mark=()=>li.forEach((e,n)=>e.classList.toggle('now',v.currentTime>=+e.dataset.t&&(n===li.length-1||v.currentTime<+li[n+1].dataset.t))),name=()=>b.textContent=v.paused?'Play demo':'Pause demo';
+ v.muted=true;v.ontimeupdate=mark;v.onplay=v.onpause=name;b.onclick=()=>{off=!v.paused;off?v.pause():go()};mark();name();
+ if(window.IntersectionObserver)new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?off||go():v.pause()),{root:roll,threshold:.25}).observe(v);else off||go()}
 const bg=()=>[...document.body.children].filter(e=>!['proj','cur','zoom'].includes(e.id)&&!/SCRIPT|STYLE/.test(e.tagName));
 function show(i){if(i===cur)return;const was=cur;cur=i;clearTimeout(busy);document.documentElement.style.cursor='';say('');
  /* like the arrow on david-hckh.com: after a click it stays put in the new project's colour until the mouse moves */
