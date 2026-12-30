@@ -4,7 +4,9 @@
            "video" = a phone recording with captions, "steps" = a row of short steps, "cards" = image, title and text.
            "pixio-wall" and "pixio-mixer" are only for Project Pixio; their pictures are listed in pixio.js.
            "youtube" = an embedded YouTube video, "clip" = a wide looping screen recording.
-   Any layout can also have an "intro" under its title */
+           "prompt", "path", "pair" and "campaign" are for Shop the Squad: the case study question, a numbered path beside
+           two pictures, two pictures side by side with the rest full width, and the campaign's five steps.
+   Any layout can also have an "intro" under its title. "two" can have "below": true to put captions under the images */
 const PROJECTS = [
   {
     "slug": "stocked",
@@ -275,24 +277,24 @@ const PROJECTS = [
       "#2a0a1c"
     ],
     "tags": [
-      "UI Design",
+      "Case Study Winner",
       "E-Commerce",
-      "Under Armour",
-      "Case Study"
+      "UI Design",
+      "Under Armour"
     ],
     "text": [
-      "During my internship this past summer at Under Armour, a group of other interns and I were given a case study: figure out how Under Armour could better capture the young athlete. Our answer was Her Game. Her Armour. — a campaign that turns female collegiate team sport athletes from wearers into creators, with posts on social media, a shoppable page on UA.com, and an in-store spotlight, repeated every season.",
-      "I was in charge of the piece that made it shoppable: a new UA.com page called Shop the Squad. Before, a shopper who saw an outfit in an athlete's post had to leave the app, search UA.com, and guess at the product — a six-step path most people abandon. I designed a high-fidelity landing page and product modal where each post is paired with the products in it, so shoppers can save posts, filter by sport, and add to bag in one place.",
-      "This project reflects how I approach interface design: find the points of friction, then build something that removes them and reaches more people."
+      "During my summer 2026 internship at Under Armour, the interns split into teams for a case study competition: come up with one bold strategy to win the team sport athlete. My team's answer was a campaign called Her Game. Her Armour. It turns female college athletes from wearers into creators.",
+      "We won. Out of all the intern teams, ours was chosen, and we had the opportunity to present the campaign to Under Armour's Executive Leadership Team. They gave us feedback and talked with us about bringing these ideas into the business.",
+      "I was in charge of the e-commerce side of the campaign: Shop the Squad, a new UA.com page where every athlete post sits next to the products in it. I took it from a notebook sketch to a prototype."
     ],
     "facts": [
       [
         "Role",
-        "UI Designer"
+        "E-Commerce Lead"
       ],
       [
         "Deliverable",
-        "Landing Page + Product Modal"
+        "UA.com Page, Product Modal & Prototype"
       ],
       [
         "Year",
@@ -300,124 +302,224 @@ const PROJECTS = [
       ],
       [
         "Result",
-        "Case Study Winner"
+        "Won, Presented to Executive Leadership"
       ]
     ],
     "parts": [
       {
-        "layout": "full",
-        "images": [
-          {
-            "src": "img/projects/sts-slide-problem.webp",
-            "w": 1600,
-            "h": 832,
-            "alt": "Slide: the six steps a shopper takes to buy an outfit seen in an athlete's post",
-            "cap": "Six steps to buy what you just saw"
-          }
-        ],
-        "title": "The problem"
+        "layout": "prompt",
+        "title": "The prompt",
+        "quote": "What is one bold, differentiated strategy Under Armour should pursue to win the team sport athlete?",
+        "answers": [
+          [
+            "Explain the strategy in simple, clear terms",
+            "Turn female college athletes from wearers into creators"
+          ],
+          [
+            "Name two key investments to make it happen",
+            "A new page on UA.com and dedicated in-store space"
+          ],
+          [
+            "Show it in at least two channels: e‑commerce, wholesale or owned retail",
+            "E‑commerce and owned retail"
+          ]
+        ]
       },
       {
-        "layout": "full",
+        "layout": "path",
+        "title": "The problem",
+        "intro": "Shoppers were seeing outfits they wanted in athlete posts, but nothing connected the post to the product. This was the path they had:",
+        "images": [
+          {
+            "src": "img/projects/sts-phone-post.webp",
+            "w": 900,
+            "h": 1200,
+            "alt": "Someone holding a phone that shows an athlete wearing an Under Armour outfit in a social media post",
+            "cap": "The post"
+          },
+          {
+            "src": "img/projects/sts-phone-ua.webp",
+            "w": 900,
+            "h": 1200,
+            "alt": "The same person now on the Under Armour home page, with no sign of the outfit",
+            "cap": "UA.com"
+          }
+        ],
+        "steps": [
+          "See an athlete’s post on Instagram or TikTok",
+          "Like the outfit, but find no product details",
+          "Leave the app and go to UA.com",
+          "Search for what it might be called",
+          "Guess at the style, color and name",
+          "Give up. Most people do."
+        ]
+      },
+      {
+        "layout": "pair",
+        "title": "From sketch to screen",
         "images": [
           {
             "src": "img/projects/sts-sketch.webp",
-            "w": 746,
-            "h": 419,
+            "w": 1600,
+            "h": 900,
             "alt": "Hand-drawn notebook sketch of the Shop the Squad page layout",
-            "cap": "Sketch"
+            "cap": "1. Notebook sketch"
+          },
+          {
+            "src": "img/projects/sts-first-design.webp",
+            "w": 1086,
+            "h": 724,
+            "alt": "First design of the Shop the Squad page, with upvotes, comments and shares beside each post",
+            "cap": "2. First design, with votes and comments"
           },
           {
             "src": "img/projects/sts-landing.webp",
-            "w": 879,
-            "h": 461,
-            "alt": "High-fidelity Shop the Squad landing page with athlete posts and products",
-            "cap": "Landing page"
+            "w": 1383,
+            "h": 922,
+            "alt": "Final Shop the Squad landing page: athlete posts with the products in each one listed beside them and a save button on every post",
+            "cap": "3. Final landing page, with saved posts instead"
           },
           {
             "src": "img/projects/sts-product-modal.webp",
-            "w": 585,
-            "h": 366,
-            "alt": "Product modal with photos, colour and size options, and Add to Bag",
-            "cap": "Product modal"
-          },
-          {
-            "src": "img/projects/sts-post.webp",
-            "w": 1280,
-            "h": 680,
-            "alt": "An athlete post with the products in it listed beside it",
-            "cap": "A post and its products"
+            "w": 1383,
+            "h": 922,
+            "alt": "Product modal opened from a post, with photos, color and size options, and Add to Bag",
+            "cap": "4. Product modal, opened right from the post"
           }
-        ],
-        "title": "From sketch to screen"
+        ]
+      },
+      {
+        "layout": "clip",
+        "title": "See it in motion",
+        "video": {
+          "src": "img/projects/sts-demo.mp4",
+          "poster": "img/projects/sts-demo-poster.webp",
+          "w": 1600,
+          "h": 848,
+          "alt": "Screen recording of the Shop the Squad prototype, scrolling through athlete posts with the matching products beside each one"
+        }
       },
       {
         "layout": "two",
         "images": [
           {
             "src": "img/projects/sts-save-post.webp",
-            "w": 580,
-            "h": 283,
+            "w": 1160,
+            "h": 566,
             "alt": "Close-up of the save post button",
             "cap": "Save a post"
           },
           {
             "src": "img/projects/sts-saved-posts.webp",
-            "w": 579,
-            "h": 283,
+            "w": 1160,
+            "h": 566,
             "alt": "Close-up of the My Saved Posts link",
             "cap": "View saved"
           },
           {
             "src": "img/projects/sts-filter.webp",
-            "w": 583,
-            "h": 283,
+            "w": 1160,
+            "h": 566,
             "alt": "Close-up of the filter by sport menu",
             "cap": "Filter by sport"
           },
           {
             "src": "img/projects/sts-add-to-bag.webp",
-            "w": 579,
-            "h": 283,
+            "w": 1160,
+            "h": 566,
             "alt": "Close-up of size options and the Add to Bag button",
             "cap": "Add to bag"
           }
         ],
-        "title": "Key interactions"
+        "title": "Key interactions",
+        "below": true
       },
       {
-        "layout": "full",
+        "layout": "campaign",
+        "title": "The campaign",
         "images": [
           {
             "src": "img/projects/sts-campaign.webp",
-            "w": 1600,
-            "h": 900,
-            "alt": "Case study title slide: Her Game. Her Armour.",
-            "cap": "Her Game. Her Armour."
+            "w": 1920,
+            "h": 1080,
+            "alt": "Title slide of our presentation: Under Armour, Her Game. Her Armour.",
+            "cap": "The opening slide of our presentation"
           },
           {
-            "src": "img/projects/sts-timeline.webp",
-            "w": 1600,
-            "h": 900,
-            "alt": "Campaign timeline: define, launch on social, curate and shop, select an athlete, activate in retail — a repeatable seasonal cycle",
-            "cap": "A repeatable seasonal cycle"
+            "src": "img/projects/sts-retail.webp",
+            "w": 1448,
+            "h": 1086,
+            "alt": "Concept image of an Under Armour store display with an athlete spotlight, a wall of athlete posts and a QR code to shop online",
+            "cap": "In-store spotlight concept"
+          },
+          {
+            "src": "img/projects/sts-athlete.webp",
+            "w": 561,
+            "h": 701,
+            "alt": "Concept image of a featured athlete in front of a wall that reads Her Game. Her Armour.",
+            "cap": "Featured athlete concept"
           }
         ],
-        "title": "The campaign"
+        "idea": "Celebrate the women already playing in Under Armour, and let them show the gear themselves.",
+        "steps": [
+          {
+            "icon": "target",
+            "title": "Define",
+            "text": "Partner with college teams under one hashtag, #HerArmour."
+          },
+          {
+            "icon": "mega",
+            "title": "Launch",
+            "text": "Athletes post their looks on Instagram and TikTok."
+          },
+          {
+            "icon": "bag",
+            "title": "Shop",
+            "text": "Their posts become a shoppable page on UA.com.",
+            "mine": "My part"
+          },
+          {
+            "icon": "star",
+            "title": "Select",
+            "text": "One standout athlete is chosen and gets her own photo shoot."
+          },
+          {
+            "icon": "shop",
+            "title": "Activate",
+            "text": "She is featured in an in-store spotlight."
+          }
+        ],
+        "cycle": {
+          "note": "The same five steps repeat every season:",
+          "rows": [
+            [
+              "Summer",
+              "Fall"
+            ],
+            [
+              "Winter",
+              "Spring"
+            ]
+          ]
+        },
+        "quote": [
+          "This would make me feel seen, supported, and encouraged by a brand like UA.",
+          "A UA team sport athlete, on our idea"
+        ]
       },
       {
         "layout": "split",
+        "title": "The result: we won",
         "images": [
           {
             "src": "img/projects/sts-team.webp",
-            "w": 768,
-            "h": 1024,
-            "alt": "Adam with his five case study teammates in front of the Under Armour logo",
-            "cap": "Case Study Group 3 — Rookie Week winners"
+            "w": 1200,
+            "h": 1623,
+            "alt": "Adam and his five case study teammates in front of the Under Armour logo",
+            "cap": "Mia Hilton, Luca Sturm, Olivia Levitt, Audrey Devine, Elisabeth Eaddy, and me"
           }
         ],
-        "title": "The team",
-        "note": "Audrey Devine, Elisabeth Eaddy, Mia Hilton, Olivia Levitt, Luca Sturm, and me. We pitched Her Game. Her Armour. during Rookie Week and won the case study."
+        "note": "Our team won the case study competition over every other intern team. We then presented the campaign to the Executive Leadership Team, heard their feedback, and talked about how the ideas could be put to work in the business."
       }
     ]
   },
