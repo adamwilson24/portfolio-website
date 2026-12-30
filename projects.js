@@ -6,6 +6,8 @@
            "youtube" = an embedded YouTube video, "clip" = a wide looping screen recording.
            "prompt", "path", "pair" and "campaign" are for Shop the Squad: the case study question, a numbered path beside
            two pictures, two pictures side by side with the rest full width, and the campaign's five steps.
+           "process", "tracks", "capture", "trio" and "feature" are for Legal Memory Agent: step cards, a two-row diagram,
+           numbered steps with a picture or code, three short steps with small pictures, and a short flow with a row of labels.
    Any layout can also have an "intro" under its title. "two" can have "below": true to put captions under the images */
 const PROJECTS = [
   {
@@ -524,130 +526,6 @@ const PROJECTS = [
     ]
   },
   {
-    "slug": "legal-memory-agent",
-    "title": "Legal Memory Agent",
-    "line": "Engineering a Memory System Behind an AI Agent",
-    "thumb": "img/projects/thumb-legal-memory-agent.webp",
-    "theme": [
-      "#111a2b",
-      "#1f2d47",
-      "#31446a",
-      "#ffffff",
-      "#b9c6de",
-      "#5cc8ff",
-      "#06283a"
-    ],
-    "tags": [
-      "AI Agent",
-      "Architecture",
-      "Under Armour",
-      "Automation"
-    ],
-    "text": [
-      "This project was also from my internship at Under Armour this past summer. The Legal team answered questions about the company's corporate entities by opening two spreadsheets, finding the right row, and cross-referencing by hand — and questions about what a value used to be had no fast or reliable answer.",
-      "I built a Copilot agent that answers those questions in seconds, then engineered a change-tracking system behind it. Every time someone saves a spreadsheet, a Power Automate flow runs a script that compares the sheet to its last snapshot and writes only what changed to an append-only history log. The agent reads both the live files and that log, so it can answer current and historical questions while Legal keeps working in Excel exactly as before.",
-      "The most significant part of this project is that I designed a reusable pattern: any department that tracks changing data in a spreadsheet can adopt the same architecture."
-    ],
-    "facts": [
-      [
-        "Role",
-        "Developer & Architect"
-      ],
-      [
-        "Stack",
-        "Copilot Studio, Power Automate, Office Scripts"
-      ],
-      [
-        "Year",
-        "Summer 2026"
-      ],
-      [
-        "Impact",
-        "Reusable Pattern"
-      ]
-    ],
-    "parts": [
-      {
-        "layout": "full",
-        "images": [
-          {
-            "src": "img/projects/lma-slide-before.webp",
-            "w": 1600,
-            "h": 832,
-            "alt": "Slide: seven manual steps Legal took to answer every entity question",
-            "cap": "Seven manual steps, every single time"
-          }
-        ],
-        "title": "Before"
-      },
-      {
-        "layout": "full",
-        "images": [
-          {
-            "src": "img/projects/lma-slide-memory.webp",
-            "w": 1600,
-            "h": 832,
-            "alt": "Architecture: Excel save triggers Power Automate, which runs a script that appends to historical sheets; the Copilot agent reads live files and history",
-            "cap": "Two identical pipelines, one per spreadsheet"
-          }
-        ],
-        "title": "Giving the agent a memory"
-      },
-      {
-        "layout": "full",
-        "images": [
-          {
-            "src": "img/projects/lma-flow.webp",
-            "w": 950,
-            "h": 715,
-            "alt": "Power Automate flow: when a file is modified, run script, then add a row for each change",
-            "cap": "Power Automate flow — the on-save trigger"
-          },
-          {
-            "src": "img/projects/lma-script.webp",
-            "w": 674,
-            "h": 196,
-            "alt": "Office Script code that filters snapshot and current rows and builds a signature to detect changes",
-            "cap": "Office Script — the diff logic"
-          }
-        ],
-        "title": "How the history gets captured"
-      },
-      {
-        "layout": "full",
-        "images": [
-          {
-            "src": "img/projects/lma-history.webp",
-            "w": 1503,
-            "h": 451,
-            "alt": "Historical spreadsheet with timestamp, entity, field name, old value and new value columns",
-            "cap": "The output — an append-only history (synthetic data)"
-          }
-        ]
-      },
-      {
-        "layout": "full",
-        "images": [
-          {
-            "src": "img/projects/lma-answer.webp",
-            "w": 1536,
-            "h": 366,
-            "alt": "The agent answering a historical question with a timeline of changes and cited sources",
-            "cap": "The agent answering a historical question, with sources"
-          },
-          {
-            "src": "img/projects/lma-slide-answer.webp",
-            "w": 1600,
-            "h": 832,
-            "alt": "Slide: the agent in action and the teams that could reuse the same pattern",
-            "cap": "A pattern any team can reuse"
-          }
-        ],
-        "title": "An answer in seconds"
-      }
-    ]
-  },
-  {
     "slug": "project-pixio",
     "title": "Project Pixio",
     "line": "3D NFT Collection & Brand",
@@ -668,7 +546,7 @@ const PROJECTS = [
       "Community"
     ],
     "text": [
-      "Pixio was an NFT project I conceived, designed, and built on my own over more than a year. I modeled every character and trait in 3D, rendered the full collection with metadata and rarity tiers for each item, built the website and its wallet connection, and grew a community around the brand — including collecting whitelist members ahead of launch.",
+      "Project Pixio was an NFT project I conceived, designed, and built on my own over more than a year. I modeled every character and trait in 3D, rendered the full collection with metadata and rarity tiers for each item, built the website and its wallet connection, and grew a community around the brand — including collecting whitelist members ahead of launch.",
       "I never actually minted the collection. Everything was built and ready, but the mint itself never happened.",
       "What I got out of it was a huge jump in my design skills. Most of that year was spent in Blender: modeling, texturing, and lighting dozens of heads, hoodies, and accessories, then rendering them into one consistent collection. From logo design to tokenomics, every decision was mine."
     ],
@@ -740,6 +618,268 @@ const PROJECTS = [
           }
         ],
         "note": "Two mirrored Ps, for Project Pixio, wrap around the corner to form the sides of a cube, the same shape as every character's head. The opening in each P doubles as an eye, so the logo also reads as a Pixio's face."
+      }
+    ]
+  },
+  {
+    "slug": "legal-memory-agent",
+    "title": "Legal Memory Agent",
+    "line": "Engineering a Memory System Behind an AI Agent",
+    "thumb": "img/projects/thumb-legal-memory-agent.webp",
+    "theme": [
+      "#111a2b",
+      "#1f2d47",
+      "#31446a",
+      "#ffffff",
+      "#b9c6de",
+      "#5cc8ff",
+      "#06283a"
+    ],
+    "tags": [
+      "AI Agent",
+      "Architecture",
+      "Under Armour",
+      "Automation"
+    ],
+    "text": [
+      "This was one of my projects during my summer 2026 internship at Under Armour. The Legal team answered questions about the company's corporate entities by searching two spreadsheets by hand, and there was no fast or reliable way to find out what a value used to be.",
+      "I took an AI agent through the full development process to fix that. I met with the Legal team and the person who would be using it, built an initial prototype, verified that its answers were accurate and repeatable, presented it back to the team, and helped them bring it into their workflow.",
+      "The agent answers in seconds. Behind it, I engineered a change-tracking system that logs what changed each time a spreadsheet is saved, so the agent can answer questions about the past as well as the present. I designed it as a pattern that any team tracking changing data in a spreadsheet can reuse."
+    ],
+    "facts": [
+      [
+        "Role",
+        "Developer & Architect"
+      ],
+      [
+        "Stack",
+        "Copilot Studio, Power Automate, Office Scripts"
+      ],
+      [
+        "Year",
+        "Summer 2026"
+      ],
+      [
+        "Process",
+        "First Meeting to Rollout"
+      ]
+    ],
+    "parts": [
+      {
+        "layout": "path",
+        "title": "The problem",
+        "intro": "Legal could always find the current answer. It just took the same manual steps every time:",
+        "images": [
+          {
+            "src": "img/projects/lma-spreadsheet.webp",
+            "w": 1606,
+            "h": 979,
+            "alt": "Someone working in a large spreadsheet on a laptop",
+            "cap": "Every answer started in a spreadsheet"
+          }
+        ],
+        "steps": [
+          "Get a question from someone at the company",
+          "Open one or both spreadsheets",
+          "Scroll to find the right entity",
+          "Read the fields and check the second file",
+          "Write out the answer by hand",
+          "Asked what a value used to be? No reliable way to know."
+        ]
+      },
+      {
+        "layout": "process",
+        "title": "The full process, start to finish",
+        "steps": [
+          {
+            "icon": "talk",
+            "title": "Meet",
+            "text": "Sat down with the Legal team and the person who would use the tool."
+          },
+          {
+            "icon": "build",
+            "title": "Prototype",
+            "text": "Built an initial version of the agent."
+          },
+          {
+            "icon": "check",
+            "title": "Verify",
+            "text": "Tested that its answers were accurate and repeatable."
+          },
+          {
+            "icon": "show",
+            "title": "Present",
+            "text": "Presented the tool back to the team."
+          },
+          {
+            "icon": "plug",
+            "title": "Implement",
+            "text": "Helped them put it to work in their workflows."
+          }
+        ]
+      },
+      {
+        "layout": "tracks",
+        "title": "Giving the agent a memory",
+        "intro": "The agent couldn't see past versions of a file, so I built it a history to read from. Legal keeps working in Excel exactly as before.",
+        "tracks": [
+          {
+            "when": "When someone saves a spreadsheet",
+            "boxes": [
+              [
+                [
+                  "Excel",
+                  "The file is saved"
+                ]
+              ],
+              [
+                [
+                  "Power Automate",
+                  "Runs my script"
+                ]
+              ],
+              [
+                [
+                  "History log",
+                  "Records what changed",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "when": "When someone asks a question",
+            "boxes": [
+              [
+                [
+                  "Live spreadsheets",
+                  "What is true now"
+                ],
+                [
+                  "History log",
+                  "What used to be true",
+                  1
+                ]
+              ],
+              [
+                [
+                  "Copilot agent",
+                  "Reads both together"
+                ]
+              ],
+              [
+                [
+                  "Answer",
+                  "Current or historical"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "layout": "capture",
+        "title": "How a change gets recorded",
+        "rows": [
+          {
+            "side": true,
+            "title": "1. Saving the file starts the flow",
+            "text": "A Power Automate flow runs whenever a spreadsheet changes. If the script finds a difference, the flow adds a row for each one.",
+            "image": {
+              "src": "img/projects/lma-flow.webp",
+              "w": 620,
+              "h": 760,
+              "alt": "Power Automate flow: when a file is created or modified, run script, then if the condition is true, add a row into a table for each change",
+              "cap": "Power Automate flow"
+            }
+          },
+          {
+            "title": "2. The script finds what changed",
+            "text": "An Office Script compares the sheet to its last snapshot. This is just part of the script I wrote:",
+            "code": [
+              "const snapshotRows = rawSnapshotRows.filter((row) => {",
+              "    const id = String(row[ID_COLUMN_INDEX] ?? \"\").trim();",
+              "    return id !== \"\" && id !== \"INIT\" && id !== \"PLACEHOLDER\";",
+              "});",
+              "const currentRealRows = currentRows.filter((row) => {",
+              "    const id = String(row[ID_COLUMN_INDEX] ?? \"\").trim();",
+              "    return id !== \"\" && id !== \"INIT\" && id !== \"PLACEHOLDER\";",
+              "});",
+              "",
+              "const currentSig = currentRealRows",
+              "    .map((row) => row.map((v) => String(v ?? \"\").trim()).join(\"¦\"))",
+              "    .join(\"§\");"
+            ]
+          },
+          {
+            "title": "3. Each change becomes one row",
+            "text": "When it happened, what changed, the old value and the new one. Shown here with test data.",
+            "image": {
+              "src": "img/projects/lma-history.webp",
+              "w": 1503,
+              "h": 451,
+              "alt": "History spreadsheet with columns for timestamp, entity, field name, old value and new value",
+              "cap": "History log"
+            }
+          }
+        ]
+      },
+      {
+        "layout": "trio",
+        "title": "An answer in seconds",
+        "steps": [
+          {
+            "title": "Ask",
+            "text": "Someone asks a question in plain English.",
+            "image": {
+              "src": "img/projects/lma-question.webp",
+              "w": 548,
+              "h": 60,
+              "alt": "Message to the agent: Tell me about the history of company code for Under Armour Japan",
+              "cap": "Ask"
+            }
+          },
+          {
+            "title": "Connect",
+            "text": "The agent asks permission to use their credentials, then looks through the files.",
+            "image": {
+              "src": "img/projects/lma-connect.webp",
+              "w": 620,
+              "h": 258,
+              "alt": "The agent asks to connect: I will use your credentials to connect and to get the information you are looking for, with Allow and Cancel buttons",
+              "cap": "Connect"
+            }
+          },
+          {
+            "title": "Get the full history",
+            "text": "It answers with every change, the dates, and links to its sources. Shown here with test data.",
+            "image": {
+              "src": "img/projects/lma-answer.webp",
+              "w": 610,
+              "h": 484,
+              "alt": "The agent answers with a dated list of every company code change, the current value, and links to its three sources",
+              "cap": "Answer"
+            }
+          }
+        ]
+      },
+      {
+        "layout": "feature",
+        "title": "A pattern any team can reuse",
+        "intro": "Any team that tracks changing data in a spreadsheet could use the same setup.",
+        "chain": [
+          "Any spreadsheet",
+          "Automatic history log",
+          "Copilot agent",
+          "Answers, past or present"
+        ],
+        "items": [
+          "Finance",
+          "HR",
+          "Supply Chain",
+          "Sourcing & Costing",
+          "IT Asset Tracking"
+        ]
       }
     ]
   },
