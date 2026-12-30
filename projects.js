@@ -3,6 +3,7 @@
    layout: "full" = one image per row, "two" = side by side, "split" = image beside text,
            "video" = a phone recording with captions, "steps" = a row of short steps, "cards" = image, title and text.
            "pixio-wall" and "pixio-mixer" are only for Project Pixio; their pictures are listed in pixio.js.
+           "youtube" = an embedded YouTube video, "clip" = a wide looping screen recording.
    Any layout can also have an "intro" under its title */
 const PROJECTS = [
   {
@@ -668,7 +669,7 @@ const PROJECTS = [
     "facts": [
       [
         "Role",
-        "Developer"
+        "Team Leader & Front-End Developer"
       ],
       [
         "Stack",
@@ -684,8 +685,22 @@ const PROJECTS = [
       ]
     ],
     "live": "https://adamwilson24.github.io/congressional-app-challenge-2022/index.html",
-    "video": "https://www.youtube.com/watch?v=zL6p8WKSIgY",
     "parts": [
+      {
+        "layout": "youtube",
+        "id": "zL6p8WKSIgY",
+        "name": "Mathware - Congressional App Challenge 2022 (Winner)"
+      },
+      {
+        "layout": "clip",
+        "video": {
+          "src": "img/projects/mathware-demo.mp4",
+          "poster": "img/projects/mathware-demo-poster.webp",
+          "w": 1600,
+          "h": 900,
+          "alt": "Screen recording of Mathware. From the home screen someone presses Play, opens Level 1, answers 7 + 5 correctly and moves up to 10 percent, then answers 5 + 3 wrong and drops back to 0 percent."
+        }
+      },
       {
         "layout": "full",
         "images": [
@@ -712,19 +727,6 @@ const PROJECTS = [
         ],
         "title": "The Congressional App Challenge",
         "note": "The U.S. House of Representatives' competition for getting high school students coding. Mathware was the winning app for Wisconsin's 6th District."
-      },
-      {
-        "layout": "full",
-        "images": [
-          {
-            "src": "img/projects/mathware-problem.webp",
-            "w": 1600,
-            "h": 517,
-            "alt": "Mathware example math problem interface",
-            "cap": "An example problem"
-          }
-        ],
-        "title": "Inside the app"
       }
     ]
   },
