@@ -871,7 +871,68 @@ const PROJECTS = [
             "who": "19, freshman in biology. Lives in the dorms and works on campus.",
             "quote": "With my busy schedule, sometimes there is no better option than a quick lunch at Badger Market.",
             "needs": "A meal between classes without being late.",
-            "stops": "When the market is busy, it takes too long."
+            "stops": "When the market is busy, it takes too long.",
+            "full": {
+              "quote": "With my busy schedule, sometimes there is no better option than a quick lunch at Badger Market. Convenience usually takes precedence over healthy or high-quality food.",
+              "facts": [
+                [
+                  "Age",
+                  "19"
+                ],
+                [
+                  "Studies",
+                  "Biology, freshman"
+                ],
+                [
+                  "Lives",
+                  "Student dorms"
+                ],
+                [
+                  "Works",
+                  "Part-time campus job"
+                ],
+                [
+                  "Income",
+                  "About $200 a week"
+                ]
+              ],
+              "sections": [
+                [
+                  "Short bio",
+                  "Alyssa balances a busy class schedule with her part-time job. She is an in-state student on scholarship."
+                ],
+                [
+                  "Lifestyle and values",
+                  "When not studying or working, she plays sports or spends time with friends. She works hard to keep her scholarship and afford school, and wants to go into nursing."
+                ],
+                [
+                  "Technology",
+                  "She grew up with the modern internet and is comfortable with technology. She likes wearing her headphones and often uses Siri during the day."
+                ],
+                [
+                  "Goals",
+                  [
+                    "Get a meal between classes",
+                    "Make it to class on time",
+                    "Get into nursing school and graduate",
+                    "Convenience and health come first"
+                  ]
+                ],
+                [
+                  "Barriers",
+                  [
+                    "Busy schedule and not many lunch options",
+                    "Stress, and no time to prioritize health",
+                    "Prepared food is often unhealthy",
+                    "A busy market can take too long"
+                  ]
+                ],
+                [
+                  "Uses of the space",
+                  "She shops alone and in a rush, usually for a cold meal, and rarely stays after ordering. She prefers not to interact with others and values speed."
+                ]
+              ]
+            }
           },
           {
             "face": "g",
@@ -879,7 +940,82 @@ const PROJECTS = [
             "who": "20, sophomore in biochemistry. Lives off campus and works part time.",
             "quote": "I don't go there for the food. I usually just go there because it's like a convenient spot to sit down.",
             "needs": "To eat and rest for 10 to 15 minutes without spending much.",
-            "stops": "High prices, crowds and uncomfortable seats."
+            "stops": "High prices, crowds and uncomfortable seats.",
+            "full": {
+              "quote": "I don't go there for the food. I usually just go there because it's like a convenient spot to sit down.",
+              "facts": [
+                [
+                  "Age",
+                  "20"
+                ],
+                [
+                  "Studies",
+                  "Biochemistry, sophomore"
+                ],
+                [
+                  "Lives",
+                  "Off-campus apartment"
+                ],
+                [
+                  "Works",
+                  "Part-time job"
+                ],
+                [
+                  "Income",
+                  "About $150 a week"
+                ]
+              ],
+              "sections": [
+                [
+                  "Goals and needs",
+                  [
+                    "Eat and rest between classes",
+                    "Get to class or work on time",
+                    "Save money on food",
+                    "Cheaper food and comfier seats"
+                  ]
+                ],
+                [
+                  "Typical day",
+                  [
+                    "Packs a peanut butter sandwich",
+                    "Classes Tuesday and Thursday in the biochem building",
+                    "10 to 15 minute lunch break at the Badger Mart",
+                    "Then class or work"
+                  ]
+                ],
+                [
+                  "Frustrations",
+                  [
+                    "Food is overpriced",
+                    "Seats are uncomfortable",
+                    "The room is kind of dark",
+                    "Setting up apps is annoying"
+                  ]
+                ],
+                [
+                  "Current solutions",
+                  [
+                    "Brings his own lunch",
+                    "Uses the market just to sit",
+                    "Sometimes buys the club wrap",
+                    "Scrolls Reels or plays games"
+                  ]
+                ],
+                [
+                  "Likes and dislikes",
+                  [
+                    "Likes deals and quick stops",
+                    "Dislikes high prices and crowds",
+                    "Enjoys mobile games and hanging out with friends"
+                  ]
+                ],
+                [
+                  "Technology",
+                  "On his phone a lot, mostly Instagram and Clash Royale. He heard about the Goody Bag app but never set it up."
+                ]
+              ]
+            }
           },
           {
             "face": "j",
@@ -887,7 +1023,91 @@ const PROJECTS = [
             "who": "20, sophomore in kinesiology. Lives off campus and works at the Bakke gym.",
             "quote": "If I knew what was in stock and how long the line was, I'd be way more likely to stop in.",
             "needs": "A quick drink or snack, and to know if a stop is worth it.",
-            "stops": "Long lines and empty shelves. If it looks bad, he leaves."
+            "stops": "Long lines and empty shelves. If it looks bad, he leaves.",
+            "full": {
+              "quote": "If I knew what was in stock and how long the line was, I'd be way more likely to stop in.",
+              "facts": [
+                [
+                  "Age",
+                  "20"
+                ],
+                [
+                  "Studies",
+                  "Kinesiology, sophomore"
+                ],
+                [
+                  "Lives",
+                  "Off-campus apartment with roommates"
+                ],
+                [
+                  "Works",
+                  "Part time at the Bakke Recreation & Wellbeing Center"
+                ],
+                [
+                  "Income",
+                  "About $170 a week"
+                ]
+              ],
+              "sections": [
+                [
+                  "At a glance",
+                  "Jordan often stops at Badger Mart after workouts or between commitments. High prices, long lines and not knowing what is in stock affect whether he goes in."
+                ],
+                [
+                  "Background and behaviors",
+                  "He goes for convenience: a Gatorade, energy drink, protein bar or snack. If the line looks long or the shelves seem picked over, he often leaves."
+                ],
+                [
+                  "Goals and needs",
+                  [
+                    "Get a drink or snack fast between commitments",
+                    "Know whether a stop is worth the time",
+                    "Find decent options without overspending"
+                  ]
+                ],
+                [
+                  "Frustrations",
+                  [
+                    "Prices feel high compared with other stores",
+                    "Lines during rush times",
+                    "Limited or inconsistent healthier options"
+                  ]
+                ],
+                [
+                  "Typical day",
+                  [
+                    "Morning class or lab",
+                    "Workout or shift at Bakke in the afternoon",
+                    "Short break before studying, class or work",
+                    "Stops for a quick drink or snack"
+                  ]
+                ],
+                [
+                  "Current solutions",
+                  [
+                    "Brings snacks from home when possible",
+                    "Chooses the closest location",
+                    "Skips the stop if the line looks too long"
+                  ]
+                ],
+                [
+                  "Likes and dislikes",
+                  [
+                    "Likes quick stops, cold drinks and clear prices",
+                    "Dislikes crowds, empty shelves and high prices",
+                    "Enjoys lifting, intramurals and seeing friends"
+                  ]
+                ],
+                [
+                  "Technology and design opportunities",
+                  [
+                    "Uses apps, QR codes and mobile ordering",
+                    "Would check stock, prices and busy times",
+                    "Wants a simpler grab-and-go checkout"
+                  ]
+                ]
+              ]
+            }
           }
         ]
       },
