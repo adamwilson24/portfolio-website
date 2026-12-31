@@ -8,6 +8,8 @@
            two pictures, two pictures side by side with the rest full width, and the campaign's five steps.
            "process", "tracks", "capture", "trio" and "feature" are for Legal Memory Agent: step cards, a two-row diagram,
            numbered steps with a picture or code, three short steps with small pictures, and a short flow with a row of labels.
+           "field", "voices", "notes", "led", "folks", "scale", "words" and "phones" are for Badger Mart: the store map, quotes,
+           sticky notes by theme, problems to ideas, personas, semantic differential scale, desirability words and app screens.
    Any layout can also have an "intro" under its title. "two" can have "below": true to put captions under the images */
 const PROJECTS = [
   {
@@ -144,7 +146,7 @@ const PROJECTS = [
             "w": 1800,
             "h": 1000,
             "alt": "Affinity diagram with eight themes: planning, browsing, dietary restrictions, budget, delivery, inventory, convenience, and opinions of apps. Notes are colored by shopper. Examples: no written list, restrictions caught only by checking the label, buys extra products to get free delivery",
-            "cap": "A selection from our affinity diagram, redrawn"
+            "cap": "A selection from our affinity diagram"
           }
         ]
       },
@@ -158,7 +160,7 @@ const PROJECTS = [
             "w": 1800,
             "h": 1330,
             "alt": "Bullseye diagram with three rings. Closest to the center: referring to a list on a phone, reordering past items, meal ideas from the shelf, payment presets, and tracking the pantry in his head. Kitchen size, store hours, and delivery errors sit in the outer ring",
-            "cap": "A selection from our bullseye, redrawn"
+            "cap": "A selection from our bullseye"
           }
         ]
       },
@@ -622,6 +624,578 @@ const PROJECTS = [
     ]
   },
   {
+    "slug": "badger-mart",
+    "title": "Badger Mart Order-Ahead",
+    "line": "Studying a Campus Market to Skip the Line",
+    "thumb": "img/projects/thumb-badger-mart.webp",
+    "theme": [
+      "#f8ecdc",
+      "#fffaf2",
+      "#e3cfb8",
+      "#2b1d1a",
+      "#6b5650",
+      "#b5152f",
+      "#ffffff"
+    ],
+    "tags": [
+      "UX Research",
+      "Design Ethnography",
+      "Personas",
+      "App Design"
+    ],
+    "text": [
+      "Badger Marts are small campus markets at UW–Madison, and between classes they get packed. For the second half of my human-computer interaction class, my team set out to understand why and design a better way to use them.",
+      "We watched a market during its rush and its quiet time, interviewed three students, and sorted everything we learned to find the real problems. From there we built three personas, came up with six ideas, and let students tell us which one to design.",
+      "The winner was the simplest idea: an app that shows how busy each market is and lets you order ahead. It's a concept, and it isn't connected to the real Badger Marts."
+    ],
+    "facts": [
+      [
+        "Role",
+        "UX Research & Design"
+      ],
+      [
+        "Team",
+        "Justin Buschke, Lochlainn Whale, and me"
+      ],
+      [
+        "Year",
+        "Fall 2026"
+      ],
+      [
+        "Methods",
+        "Ethnography, Interviews, Personas, Desirability Testing"
+      ]
+    ],
+    "parts": [
+      {
+        "layout": "clip",
+        "title": "See how it plays out",
+        "intro": "Our scenario follows Gavin, one of our personas. The scenes are AI-generated.",
+        "video": {
+          "src": "img/projects/bm-scenario.mp4",
+          "poster": "img/projects/bm-scenario-poster.webp",
+          "w": 1600,
+          "h": 900,
+          "alt": "Video scenario. Gavin has ten minutes between classes and finds a line out the door at the market. He checks how busy each market is in the app, reorders his usual club wrap, pays with his student account, sees it is ready at Shelf 3, walks past the line, picks it up, and makes it to class on time."
+        }
+      },
+      {
+        "layout": "field",
+        "title": "Design ethnography",
+        "intro": "We were flies on the wall. Each of us spent about an hour in the Ingraham Hall market, around noon and 1 p.m., watching and taking notes without stepping in.",
+        "image": {
+          "src": "img/projects/bm-fly-on-the-wall.webp",
+          "w": 1800,
+          "h": 999,
+          "alt": "Photo from a table in the market: a customer waits against a wall with a bag of chips while others look through the drink fridges and a worker stands behind the counter. Faces are blurred.",
+          "cap": "Fly on the wall observation"
+        },
+        "mapnote": "Where the store broke down",
+        "stats": [
+          [
+            "50–75",
+            "customers in one visit"
+          ],
+          [
+            "3",
+            "workers running the store"
+          ],
+          [
+            "30 sec",
+            "for each checkout"
+          ],
+          [
+            "5 min",
+            "wait for a toasted sandwich"
+          ]
+        ],
+        "spots": [
+          [
+            "The checkout line blocks the snacks",
+            "At busy times it ran alongside the shelves, so people waiting and people shopping needed the same spot."
+          ],
+          [
+            "Nobody knows where to wait",
+            "There was no marked spot for hot food orders, so people stood in front of the fridges."
+          ],
+          [
+            "The fridges jam up",
+            "Most people came for something cold, then stopped to read labels and look through the options."
+          ],
+          [
+            "Restocking blocks pickup",
+            "A supply cart sat right where people wait for their sandwiches."
+          ],
+          [
+            "The tables are always taken",
+            "As soon as someone left, someone else sat down. Most customers were alone."
+          ],
+          [
+            "The second register goes unnoticed",
+            "Staff opened it when the line got long, then had to tell people it was there."
+          ]
+        ]
+      },
+      {
+        "layout": "voices",
+        "title": "What students told us",
+        "intro": "We also interviewed three students about how they use the markets.",
+        "quotes": [
+          [
+            "If it's more than five to ten people, I usually would not wait",
+            "On seeing a long line"
+          ],
+          [
+            "There was a line to basically get in, and then there's a line for the cashier",
+            "On going at lunchtime"
+          ],
+          [
+            "Usually I only have like 10 minutes, 15 minutes tops",
+            "On time between classes"
+          ]
+        ]
+      },
+      {
+        "layout": "process",
+        "title": "How we analyzed it",
+        "steps": [
+          {
+            "icon": "target",
+            "title": "Review",
+            "text": "We went back through our field notes and interviews and marked what mattered."
+          },
+          {
+            "icon": "grid",
+            "title": "Group",
+            "text": "We sorted 78 interview notes into seven themes on an affinity diagram."
+          },
+          {
+            "icon": "map",
+            "title": "Model",
+            "text": "We mapped the space, the steps people take, and how people affect each other."
+          },
+          {
+            "icon": "check",
+            "title": "Decide",
+            "text": "We picked the problems worth solving and turned them into ideas."
+          }
+        ]
+      },
+      {
+        "layout": "notes",
+        "title": "78 notes, seven themes",
+        "intro": "Each square is one sticky note. The biggest group was about the space itself: crowded, not enough room by the coolers, and tables that are often full.",
+        "themes": [
+          [
+            "Physical space",
+            5,
+            7,
+            6
+          ],
+          [
+            "Interactions",
+            10,
+            3,
+            2
+          ],
+          [
+            "Convenience",
+            4,
+            3,
+            5
+          ],
+          [
+            "Item options",
+            5,
+            2,
+            2
+          ],
+          [
+            "Budget",
+            1,
+            4,
+            3
+          ],
+          [
+            "Time of day",
+            1,
+            4,
+            3
+          ],
+          [
+            "Planning",
+            0,
+            6,
+            2
+          ]
+        ],
+        "key": [
+          "Interview 1",
+          "Interview 2",
+          "Interview 3"
+        ],
+        "image": {
+          "src": "img/projects/bm-affinity.webp",
+          "w": 2600,
+          "h": 844,
+          "alt": "Our affinity diagram: 78 colored sticky notes sorted under Convenience, Budget, Hourly availability, Physical space, Planning, Item options and Interactions",
+          "cap": "Our affinity diagram (click to read the notes)"
+        }
+      },
+      {
+        "layout": "led",
+        "title": "From problems to ideas",
+        "rows": [
+          [
+            "Long, slow lines and a wait for hot food",
+            "An app to order ahead"
+          ],
+          [
+            "Crowds around the fridges just to buy one drink",
+            "A smart fridge or drink machine with no checkout"
+          ],
+          [
+            "Students can't easily see their Wiscard balance",
+            "Show the balance at the register"
+          ]
+        ]
+      },
+      {
+        "layout": "folks",
+        "title": "Three personas",
+        "intro": "We turned the patterns in our research into three made-up students, so every idea had to work for someone specific.",
+        "people": [
+          {
+            "face": "a",
+            "name": "Alyssa",
+            "who": "19, freshman in biology. Lives in the dorms and works on campus.",
+            "quote": "With my busy schedule, sometimes there is no better option than a quick lunch at Badger Market.",
+            "needs": "A meal between classes without being late.",
+            "stops": "When the market is busy, it takes too long."
+          },
+          {
+            "face": "g",
+            "name": "Gavin",
+            "who": "20, sophomore in biochemistry. Lives off campus and works part time.",
+            "quote": "I don't go there for the food. I usually just go there because it's like a convenient spot to sit down.",
+            "needs": "To eat and rest for 10 to 15 minutes without spending much.",
+            "stops": "High prices, crowds and uncomfortable seats."
+          },
+          {
+            "face": "j",
+            "name": "Jordan",
+            "who": "20, sophomore in kinesiology. Lives off campus and works at the Bakke gym.",
+            "quote": "If I knew what was in stock and how long the line was, I'd be way more likely to stop in.",
+            "needs": "A quick drink or snack, and to know if a stop is worth it.",
+            "stops": "Long lines and empty shelves. If it looks bad, he leaves."
+          }
+        ]
+      },
+      {
+        "layout": "scale",
+        "title": "Semantic differential scale",
+        "intro": "We ran a speed dating session with three students. They read a short scenario for each of our six ideas, then rated it from −3 to 3 on five scales. Pick an idea to see its average ratings. The small dots are the other five.",
+        "pairs": [
+          [
+            "Slow",
+            "Fast"
+          ],
+          [
+            "Confusing",
+            "Easy to understand"
+          ],
+          [
+            "Stressful",
+            "Calming"
+          ],
+          [
+            "Useless",
+            "Useful"
+          ],
+          [
+            "Would never use",
+            "Would use every week"
+          ]
+        ],
+        "ideas": [
+          [
+            "Order-ahead app",
+            2.67,
+            [
+              3,
+              3,
+              2.33,
+              3,
+              2
+            ]
+          ],
+          [
+            "Grab & go smart fridge",
+            2.27,
+            [
+              3,
+              2.33,
+              1.33,
+              2.67,
+              2
+            ]
+          ],
+          [
+            "Wiscard balance display",
+            2.07,
+            [
+              0.67,
+              3,
+              2.33,
+              2,
+              2.33
+            ]
+          ],
+          [
+            "Drink vending machine",
+            1.93,
+            [
+              2.67,
+              1,
+              1.33,
+              2.67,
+              2
+            ]
+          ],
+          [
+            "Tap-in kiosk app",
+            1.8,
+            [
+              2.33,
+              2.33,
+              -0.67,
+              3,
+              2
+            ]
+          ],
+          [
+            "Social table alerts",
+            1.4,
+            [
+              1.33,
+              1.33,
+              2,
+              1.67,
+              0.67
+            ]
+          ]
+        ]
+      },
+      {
+        "layout": "words",
+        "title": "Desirability testing",
+        "intro": "Next, each student picked five words for every idea from a list of 30, based on Microsoft's Product Reaction Cards. Each block is one word, and the most common ones are listed with it. Then they ranked all six ideas.",
+        "key": [
+          "Positive",
+          "Neutral",
+          "Negative"
+        ],
+        "ideas": [
+          [
+            "Order-ahead app",
+            10,
+            5,
+            0,
+            "Relevant, convenient, useful"
+          ],
+          [
+            "Wiscard balance display",
+            10,
+            3,
+            2,
+            "Clear, convenient, easy to use"
+          ],
+          [
+            "Tap-in kiosk app",
+            9,
+            2,
+            4,
+            "Time-saving, relevant"
+          ],
+          [
+            "Grab & go smart fridge",
+            8,
+            3,
+            4,
+            "Intimidating, fast, time-saving"
+          ],
+          [
+            "Social table alerts",
+            8,
+            2,
+            5,
+            "Comfortable, innovative"
+          ],
+          [
+            "Drink vending machine",
+            7,
+            3,
+            5,
+            "Innovative, advanced"
+          ]
+        ],
+        "learned": [
+          [
+            "Simple beat high-tech",
+            "All three students ranked the order-ahead app first, and nobody picked a negative word for it."
+          ],
+          [
+            "Fast isn't enough",
+            "The smart fridge tied for fastest, but all three called it intimidating."
+          ],
+          [
+            "Useful isn't always fast",
+            "The balance display scored lowest for speed, but highest for \"would use every week.\""
+          ]
+        ]
+      },
+      {
+        "layout": "phones",
+        "title": "The order-ahead app",
+        "screens": [
+          {
+            "image": {
+              "src": "img/projects/bm-app-markets.webp",
+              "w": 720,
+              "h": 1530,
+              "alt": "App screen listing three markets with their current wait: Biochem 9 minutes, Ingraham 5, Union South 1",
+              "cap": "See the wait"
+            },
+            "title": "See the wait",
+            "text": "Know how long the line is before you walk over."
+          },
+          {
+            "image": {
+              "src": "img/projects/bm-app-menu.webp",
+              "w": 720,
+              "h": 1530,
+              "alt": "App screen with your usual order, a club wrap, at the top and a menu below",
+              "cap": "Reorder the usual"
+            },
+            "title": "Reorder the usual",
+            "text": "Your regular order is right at the top."
+          },
+          {
+            "image": {
+              "src": "img/projects/bm-app-pay.webp",
+              "w": 720,
+              "h": 1530,
+              "alt": "App screen showing the order total and student account balance before and after",
+              "cap": "Pay ahead"
+            },
+            "title": "Pay ahead",
+            "text": "See your balance before and after you pay."
+          },
+          {
+            "image": {
+              "src": "img/projects/bm-app-ready.webp",
+              "w": 720,
+              "h": 1530,
+              "alt": "App screen saying the order is ready to pick up at Shelf 3 with no checkout line",
+              "cap": "Skip the line"
+            },
+            "title": "Skip the line",
+            "text": "Go straight to a pickup shelf, away from checkout."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "mathware",
+    "title": "Mathware",
+    "line": "Congressional App Challenge Winner · WI‑06",
+    "thumb": "img/projects/thumb-mathware.webp",
+    "theme": [
+      "#173a3c",
+      "#20494b",
+      "#3b6b6c",
+      "#ffffff",
+      "#c3dcd8",
+      "#f3c56e",
+      "#2b1d05"
+    ],
+    "tags": [
+      "App Challenge Winner",
+      "Education",
+      "JavaScript",
+      "Web App"
+    ],
+    "text": [
+      "Mathware was built for the Congressional App Challenge, a nationwide competition run by the U.S. House of Representatives where high school students design and code an original app. Each congressional district picks its own winner, and winners are invited to Washington, D.C. to show their apps at #HouseOfCode.",
+      "We won the challenge for Wisconsin's 6th District, which earned us a trip to D.C. to demo Mathware at House of Code — talking through the app with members of Congress, their staff, and other winners from around the country.",
+      "Mathware is a web app, built with HTML, CSS, and JavaScript, that makes math practice feel more like a game. Students start with simple questions and work their way up in difficulty, unlocking each new level only after they've mastered the one before it."
+    ],
+    "facts": [
+      [
+        "Role",
+        "Team Leader & Front-End Developer"
+      ],
+      [
+        "Stack",
+        "HTML, CSS, JavaScript"
+      ],
+      [
+        "Year",
+        "2022"
+      ],
+      [
+        "Result",
+        "Winner, WI-06"
+      ]
+    ],
+    "live": "https://adamwilson24.github.io/congressional-app-challenge-2022/index.html",
+    "parts": [
+      {
+        "layout": "youtube",
+        "id": "zL6p8WKSIgY",
+        "name": "Mathware - Congressional App Challenge 2022 (Winner)"
+      },
+      {
+        "layout": "clip",
+        "video": {
+          "src": "img/projects/mathware-demo.mp4",
+          "poster": "img/projects/mathware-demo-poster.webp",
+          "w": 1600,
+          "h": 900,
+          "alt": "Screen recording of Mathware. From the home screen someone presses Play, opens Level 1, answers 7 + 5 correctly and moves up to 10 percent, then answers 5 + 3 wrong and drops back to 0 percent."
+        }
+      },
+      {
+        "layout": "full",
+        "images": [
+          {
+            "src": "img/projects/mathware-house-of-code.webp",
+            "w": 1600,
+            "h": 1067,
+            "alt": "Adam and his teammates presenting Mathware next to their poster at House of Code in Washington, D.C.",
+            "cap": "Demoing Mathware at the Congressional App Challenge winners' conference"
+          }
+        ],
+        "title": "House of Code — Washington, D.C."
+      },
+      {
+        "layout": "split",
+        "images": [
+          {
+            "src": "img/projects/congressional-app-challenge-logo.webp",
+            "w": 1340,
+            "h": 960,
+            "alt": "Congressional App Challenge logo",
+            "cap": "Congressional App Challenge"
+          }
+        ],
+        "title": "The Congressional App Challenge",
+        "note": "The U.S. House of Representatives' competition for getting high school students coding. Mathware was the winning app for Wisconsin's 6th District."
+      }
+    ]
+  },
+  {
     "slug": "legal-memory-agent",
     "title": "Legal Memory Agent",
     "line": "Engineering a Memory System Behind an AI Agent",
@@ -880,222 +1454,6 @@ const PROJECTS = [
           "Sourcing & Costing",
           "IT Asset Tracking"
         ]
-      }
-    ]
-  },
-  {
-    "slug": "mathware",
-    "title": "Mathware",
-    "line": "Congressional App Challenge Winner · WI‑06",
-    "thumb": "img/projects/thumb-mathware.webp",
-    "theme": [
-      "#173a3c",
-      "#20494b",
-      "#3b6b6c",
-      "#ffffff",
-      "#c3dcd8",
-      "#f3c56e",
-      "#2b1d05"
-    ],
-    "tags": [
-      "App Challenge Winner",
-      "Education",
-      "JavaScript",
-      "Web App"
-    ],
-    "text": [
-      "Mathware was built for the Congressional App Challenge, a nationwide competition run by the U.S. House of Representatives where high school students design and code an original app. Each congressional district picks its own winner, and winners are invited to Washington, D.C. to show their apps at #HouseOfCode.",
-      "We won the challenge for Wisconsin's 6th District, which earned us a trip to D.C. to demo Mathware at House of Code — talking through the app with members of Congress, their staff, and other winners from around the country.",
-      "Mathware is a web app, built with HTML, CSS, and JavaScript, that makes math practice feel more like a game. Students start with simple questions and work their way up in difficulty, unlocking each new level only after they've mastered the one before it."
-    ],
-    "facts": [
-      [
-        "Role",
-        "Team Leader & Front-End Developer"
-      ],
-      [
-        "Stack",
-        "HTML, CSS, JavaScript"
-      ],
-      [
-        "Year",
-        "2022"
-      ],
-      [
-        "Result",
-        "Winner, WI-06"
-      ]
-    ],
-    "live": "https://adamwilson24.github.io/congressional-app-challenge-2022/index.html",
-    "parts": [
-      {
-        "layout": "youtube",
-        "id": "zL6p8WKSIgY",
-        "name": "Mathware - Congressional App Challenge 2022 (Winner)"
-      },
-      {
-        "layout": "clip",
-        "video": {
-          "src": "img/projects/mathware-demo.mp4",
-          "poster": "img/projects/mathware-demo-poster.webp",
-          "w": 1600,
-          "h": 900,
-          "alt": "Screen recording of Mathware. From the home screen someone presses Play, opens Level 1, answers 7 + 5 correctly and moves up to 10 percent, then answers 5 + 3 wrong and drops back to 0 percent."
-        }
-      },
-      {
-        "layout": "full",
-        "images": [
-          {
-            "src": "img/projects/mathware-house-of-code.webp",
-            "w": 1600,
-            "h": 1067,
-            "alt": "Adam and his teammates presenting Mathware next to their poster at House of Code in Washington, D.C.",
-            "cap": "Demoing Mathware at the Congressional App Challenge winners' conference"
-          }
-        ],
-        "title": "House of Code — Washington, D.C."
-      },
-      {
-        "layout": "split",
-        "images": [
-          {
-            "src": "img/projects/congressional-app-challenge-logo.webp",
-            "w": 1340,
-            "h": 960,
-            "alt": "Congressional App Challenge logo",
-            "cap": "Congressional App Challenge"
-          }
-        ],
-        "title": "The Congressional App Challenge",
-        "note": "The U.S. House of Representatives' competition for getting high school students coding. Mathware was the winning app for Wisconsin's 6th District."
-      }
-    ]
-  },
-  {
-    "slug": "business-owner",
-    "title": "Business Owner",
-    "line": "Sunnyside Scrubbers & Lawn Care",
-    "thumb": "img/projects/thumb-business-owner.webp",
-    "theme": [
-      "#f6fafd",
-      "#e4eff8",
-      "#cbdfee",
-      "#14283a",
-      "#51677a",
-      "#ffc93f",
-      "#2e2300"
-    ],
-    "tags": [
-      "Entrepreneurship",
-      "Sales",
-      "Branding",
-      "Design"
-    ],
-    "text": [
-      "In 2024 my partner and I started Sunnyside Scrubbers, a window cleaning business. I already had a lawn care business with a steady group of customers, and I wanted to build something new on top of it to grow that customer base.",
-      "We went door to door around Cedarburg with flyers I designed: before-and-after photos on the front and an instant quote on the back, with a discount for anyone who kept the flyer. I also made the logo, the branded polos, and the quote sheets we filled out at each house.",
-      "It taught me a lot about selling: walking up to a stranger's door, explaining what we do, and turning that into a quote and a booked job."
-    ],
-    "facts": [
-      [
-        "Role",
-        "Founder & Owner"
-      ],
-      [
-        "Businesses",
-        "Lawn Care (2019) · Sunnyside Scrubbers (2024)"
-      ],
-      [
-        "Location",
-        "Cedarburg, WI"
-      ],
-      [
-        "Growth",
-        "+25% Clients per Year"
-      ]
-    ],
-    "parts": [
-      {
-        "layout": "full",
-        "images": [
-          {
-            "src": "img/projects/biz-sunnyside-flyer.webp",
-            "w": 1000,
-            "h": 773,
-            "alt": "Sunnyside Scrubbers flyer: front with logo, services and before-and-after photos; back with an instant quote checklist",
-            "cap": "Front and back of the flyer we handed out door to door"
-          }
-        ],
-        "title": "Sunnyside Scrubbers — the flyer"
-      },
-      {
-        "layout": "two",
-        "images": [
-          {
-            "src": "img/projects/biz-sunnyside-window.webp",
-            "w": 886,
-            "h": 886,
-            "alt": "Adam on a ladder cleaning a second-floor window",
-            "cap": "Second-floor windows"
-          },
-          {
-            "src": "img/projects/biz-sunnyside-quote.webp",
-            "w": 697,
-            "h": 672,
-            "alt": "Adam in a Sunnyside Scrubbers polo giving a thumbs up with a completed service quote",
-            "cap": "Another quote booked"
-          }
-        ],
-        "title": "On the job"
-      },
-      {
-        "layout": "split",
-        "images": [
-          {
-            "src": "img/projects/biz-sunnyside-polo.webp",
-            "w": 900,
-            "h": 854,
-            "alt": "White polo with the embroidered Sunnyside Scrubbers sun logo",
-            "cap": "Sunnyside Scrubbers polo"
-          }
-        ],
-        "title": "The brand",
-        "note": "I designed the sun logo and put it on everything: the flyers, the quote sheets, and the polos we wore to each job."
-      },
-      {
-        "layout": "split",
-        "images": [
-          {
-            "src": "img/projects/biz-lawn-stripes.webp",
-            "w": 700,
-            "h": 875,
-            "alt": "A freshly mowed lawn with clean stripes and an edged mulch bed",
-            "cap": "A finished lawn"
-          }
-        ],
-        "title": "Where it started — lawn care, since 2019",
-        "note": "I started my lawn care business in 2019, and it grew into a steady base of customers: mowing, cleanups, mulch, and general yard work. That base is what Sunnyside Scrubbers was built on."
-      },
-      {
-        "layout": "two",
-        "images": [
-          {
-            "src": "img/projects/biz-lawn-flyer-2019.webp",
-            "w": 730,
-            "h": 1076,
-            "alt": "Adam's Lawn Service flyer from 2019 listing services and a phone number",
-            "cap": "2019 — my very first flyer, made at 14"
-          },
-          {
-            "src": "img/projects/biz-business-cards.webp",
-            "w": 1400,
-            "h": 1050,
-            "alt": "Blue and white Adam Wilson Yard Care business cards with a lawn mower logo",
-            "cap": "Later — the Yard Care business cards I designed"
-          }
-        ],
-        "title": "Then vs. now"
       }
     ]
   }
