@@ -1347,9 +1347,9 @@ const PROJECTS = [
       "Web App"
     ],
     "text": [
-      "Mathware was built for the Congressional App Challenge, a nationwide competition run by the U.S. House of Representatives where high school students design and code an original app. Each congressional district picks its own winner, and winners are invited to Washington, D.C. to show their apps at #HouseOfCode.",
-      "We won the challenge for Wisconsin's 6th District, which earned us a trip to D.C. to demo Mathware at House of Code — talking through the app with members of Congress, their staff, and other winners from around the country.",
-      "Mathware is a web app, built with HTML, CSS, and JavaScript, that makes math practice feel more like a game. Students start with simple questions and work their way up in difficulty, unlocking each new level only after they've mastered the one before it."
+      "I led a three-person team to design and develop Mathware, an educational math app that helps students strengthen their foundational skills through an interactive game format. As team leader and programmer, I organized the project, delegated tasks, and focused on the app's design and structure.",
+      "Mathware was selected as the winning app for Wisconsin's 6th District in the Congressional App Challenge, and our team traveled to Washington, D.C. for #HouseOfCode. We presented it to congressional leaders and winning students from other districts across the nation. Teachers in our district went on to trial it in elementary classrooms.",
+      "This was a fulfilling experience that taught me the value of project management, efficient programming, and public speaking, all while building an app with a real-world impact."
     ],
     "facts": [
       [
