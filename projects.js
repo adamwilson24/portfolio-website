@@ -1362,7 +1362,7 @@ const PROJECTS = [
       ],
       [
         "Year",
-        "2022"
+        "2022–2023"
       ],
       [
         "Result",
