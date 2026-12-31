@@ -12,14 +12,14 @@
 :root{color-scheme:light;--ink:#3b352e;--soft:#63594c;--cream:#fdf6ea;--peach:#fbdfbf;--sun:#ffa64d;--rust:#a84518;--pine:#355e6b;--night:#26334d}
 *{box-sizing:border-box;min-width:0}
 html{background:#f9e4c8}
-body{margin:0;color:var(--ink);font:500 18px/1.5 Urbanist,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;padding-right:var(--gap,0px);color:var(--ink);font:500 18px/1.5 Urbanist,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.01em;margin:0}
 p{margin:0}a{color:inherit}
 :focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-radius:8px}
 h2:focus{outline:none}
 .sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .skip{position:fixed;z-index:50;left:16px;top:14px;transform:translateY(-90px)}.skip:focus{transform:none}
-#still{position:fixed;z-index:19;right:20px;bottom:20px;width:44px;height:44px;padding:0;background:#fdf6eacc;color:var(--ink);visibility:hidden}#still.show{visibility:visible}#still svg+svg{display:none}.paused #still svg{display:none}.paused #still svg+svg{display:block}.paused .down{animation-play-state:paused}
+#still{position:fixed;z-index:19;right:calc(20px + var(--gap,0px));bottom:20px;width:44px;height:44px;padding:0;background:#fdf6eacc;color:var(--ink);visibility:hidden}#still.show{visibility:visible}#still svg+svg{display:none}.paused #still svg{display:none}.paused #still svg+svg{display:block}.paused .down{animation-play-state:paused}
 .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:2px solid transparent;border-radius:99px;font:800 16px/1 Urbanist,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;background:var(--sun);color:#1f1408;transition:background-color .12s,color .12s,border-color .12s}
 @media(hover:hover){.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}}
@@ -33,7 +33,7 @@ h2:focus{outline:none}
 #sky i{position:absolute;inset:0;opacity:0}#sky .s{background:linear-gradient(#f79d72,#fdc791 48%,#ffe6bd)}#sky .m{background:linear-gradient(#4b4478,#a8658c 45%,#f0a184)}#sky .n{background:linear-gradient(#26334d,#41527a)}
 #gl{position:fixed;inset:0;z-index:-1;width:100%;height:100%;display:block}
 .nogl #gl{display:none}.nogl #sky::after{content:"";position:absolute;left:50%;top:62%;width:1400px;height:1400px;margin-left:-700px;border-radius:50%;background:#84ad69}
-header{position:fixed;z-index:20;inset:0 0 auto;height:80px;padding:0 max(24px,calc(50% - 760px));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;pointer-events:none;font:800 16px/1 Urbanist,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;transition:color .2s}
+header{position:fixed;z-index:20;inset:0 var(--gap,0px) auto 0;height:80px;padding:0 max(24px,calc(50% - 760px));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;pointer-events:none;font:800 16px/1 Urbanist,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;transition:color .2s}
 header>*{pointer-events:auto}
 .me{justify-self:start;display:grid;padding:4px;border-radius:10px;color:#111;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s,color .25s}.past .me{opacity:1;visibility:visible}.dark .me{color:#fff}.me svg{display:block;width:44px;height:44px;transition:transform .15s}@media(hover:hover){.me:hover svg{transform:scale(1.08)}}
 nav{position:relative;display:flex;padding:4px;border-radius:99px;background:#f1dfc4;transition:background-color .2s}
@@ -81,7 +81,8 @@ header>div{justify-self:end;display:flex;gap:8px}
 </div></section>
 
 <style>
-#flat{position:relative;background:var(--cream);border-radius:clamp(30px,4.5vw,64px);padding-bottom:clamp(90px,13vh,150px)}
+/* --gap is the scrollbar's width while a project is open: the page keeps its place and the cream fills the strip */
+#flat{box-shadow:var(--gap,0px) 0 0 var(--cream);position:relative;background:var(--cream);border-radius:clamp(30px,4.5vw,64px);padding-bottom:clamp(90px,13vh,150px)}
 #trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
 #trail path{fill:none;stroke-linecap:round}
 #work{padding:100px 0 0;position:relative;--gut:clamp(34px,10vw,128px)}
@@ -418,8 +419,8 @@ const bg=()=>[...document.body.children].filter(e=>!['proj','cur','zoom'].includ
 function show(i){if(i===cur)return;const was=cur;cur=i;clearTimeout(busy);document.documentElement.style.cursor='';say('');
  /* like the arrow on david-hckh.com: after a click it stays put in the new project's colour until the mouse moves */
  const cs=NS('cur').style;if(i<0){setCur(null);cs.removeProperty('--ca');cs.removeProperty('--co')}else{cs.setProperty('--ca',PROJECTS[i].theme[5]);cs.setProperty('--co',PROJECTS[i].theme[6])}
- if(i<0){proj.classList.remove('ready','open');proj.inert=true;bg().forEach(e=>e.inert=false);document.documentElement.style.overflow=document.body.style.paddingRight='';if(lastFocus){const b=lastFocus.getBoundingClientRect();if(b.bottom<80||b.top>innerHeight-40)scrollTo(0,b.top+scrollY-innerHeight*.25);lastFocus.focus({preventScroll:true})}wake();busy=setTimeout(()=>roll.innerHTML='',520);return}
- if(was<0){lastFocus=NS('c'+i);fill(i);document.body.style.paddingRight=innerWidth-document.documentElement.clientWidth+'px';document.documentElement.style.overflow='hidden';proj.inert=false;bg().forEach(e=>e.inert=true);proj.offsetHeight;proj.classList.add('open');busy=setTimeout(()=>{proj.classList.add('ready');roll.focus({preventScroll:true})},still?0:380)}
+ if(i<0){proj.classList.remove('ready','open');proj.inert=true;bg().forEach(e=>e.inert=false);document.documentElement.style.overflow='';document.documentElement.style.removeProperty('--gap');if(lastFocus){const b=lastFocus.getBoundingClientRect();if(b.bottom<80||b.top>innerHeight-40)scrollTo(0,b.top+scrollY-innerHeight*.25);lastFocus.focus({preventScroll:true})}wake();busy=setTimeout(()=>roll.innerHTML='',520);return}
+ if(was<0){lastFocus=NS('c'+i);fill(i);document.documentElement.style.setProperty('--gap',innerWidth-document.documentElement.clientWidth+'px');document.documentElement.style.overflow='hidden';proj.inert=false;bg().forEach(e=>e.inert=true);proj.offsetHeight;proj.classList.add('open');busy=setTimeout(()=>{proj.classList.add('ready');roll.focus({preventScroll:true})},still?0:380)}
  else{lastFocus=NS('c'+i);proj.classList.remove('ready');busy=setTimeout(()=>{fill(i);proj.offsetHeight;proj.classList.add('ready');roll.focus({preventScroll:true})},still?0:180)}}
 /* each project has its own link, such as #mathware, and the browser's back button closes it */
 const read=()=>show(PROJECTS.findIndex(q=>'#'+q.slug===location.hash));
