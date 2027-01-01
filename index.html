@@ -176,7 +176,7 @@ header>div{justify-self:end;display:flex;gap:8px}
 #back{width:48px;height:48px;padding:0}
 #roll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;opacity:0;transition:opacity .15s}
 .ready #roll{opacity:1;transition:opacity .4s}
-#leaf :focus-visible{outline-color:var(--ac)}#leaf #roll:focus-visible{outline-offset:-3px;border-radius:0}
+#leaf :focus-visible{outline-color:var(--ac)}#leaf #roll:focus-visible{outline:none}
 .lead{width:min(1160px,100% - 40px);margin:auto;padding:112px 0 64px;display:grid;grid-template-columns:5fr 6fr;gap:40px clamp(32px,8vw,120px);align-items:start}
 .lead h1{font-size:clamp(46px,5.6vw,76px);font-weight:800;line-height:1.04;letter-spacing:-.01em;margin:0;overflow:hidden;padding-bottom:.08em}
 .lead h1 span{display:block}.ready .lead h1 span{animation:rise .5s cubic-bezier(.6,0,.25,1)}@keyframes rise{from{transform:translateY(105%)}}
